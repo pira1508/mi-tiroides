@@ -28,10 +28,13 @@ function ciudadValida(ciudad: string | null | undefined, depto: string | null | 
 }
 
 const PRECIOS_BY_VARIANT: Record<string, Record<string, { precio: number; frascos: number; label: string }>> = {
+  // v1 (hasta 1-dic-2026) cobraba 119.900 / 139.900 y ya no existe como precio público.
+  // Desde 2-dic-2026 hay UNA sola escalera para todas las variantes de MI TIROIDES CO
+  // (89.900 / 129.900 / 169.900, 3.º frasco gratis). Ver src/app/page.tsx PLANES.
   v1: {
     "1": { precio: 89900, frascos: 1, label: "1 Frasco" },
-    "2": { precio: 119900, frascos: 2, label: "2 Frascos" },
-    "3": { precio: 139900, frascos: 3, label: "3 Frascos" },
+    "2": { precio: 129900, frascos: 2, label: "2 Frascos" },
+    "3": { precio: 169900, frascos: 3, label: "3 Frascos" },
   },
   // BUG FIX 2026-06-15: el landing v2 muestra $129.900/$159.900 al cliente, pero
   // este API estaba cobrando $139.900/$169.900 (+$10k). El cliente veía un precio
@@ -39,9 +42,9 @@ const PRECIOS_BY_VARIANT: Record<string, Record<string, { precio: number; frasco
   // monto era distinto → desconfianza → 22 puntos de caída en conversión vs v1
   // y +$2-3M COP en revenue perdido. Alineados con los precios reales del landing.
   v2: {
-    "1": { precio: 89900,  frascos: 1, label: "1 Frasco" },
+    "1": { precio: 89900, frascos: 1, label: "1 Frasco" },
     "2": { precio: 129900, frascos: 2, label: "2 Frascos" },
-    "3": { precio: 159900, frascos: 3, label: "3 Frascos" },
+    "3": { precio: 169900, frascos: 3, label: "3 Frascos" },
   },
   // BUG FIX 2026-08-10: MISMO bug que v2 tuvo en junio, pero al revés. /v3
   // MUESTRA $129.900/$159.900 y cobraba con la tabla de v1 ($119.900/$139.900)
@@ -50,9 +53,9 @@ const PRECIOS_BY_VARIANT: Record<string, Record<string, { precio: number; frasco
   // Estos números son los que muestra v3/page.tsx y los que ya tenía el webhook
   // del CRM (que es el que le dice al mensajero cuánto cobrar). Los tres iguales.
   v3: {
-    "1": { precio: 89900,  frascos: 1, label: "1 Frasco" },
+    "1": { precio: 89900, frascos: 1, label: "1 Frasco" },
     "2": { precio: 129900, frascos: 2, label: "2 Frascos" },
-    "3": { precio: 159900, frascos: 3, label: "3 Frascos" },
+    "3": { precio: 169900, frascos: 3, label: "3 Frascos" },
   },
   // ── /clientes · PRECIOS DE LEALTAD (6-ago-2026) ────────────────────────────
   // Página para clientas que YA compraron, a la que Camila las manda después de

@@ -125,8 +125,8 @@ function calcularSegmento(puntaje: number): Segmento {
 
 const PLANES_INFO = {
   "1": { frascos: 1, dias: "45 DÍAS", precio: 89900, label: "1 Frasco" },
-  "2": { frascos: 2, dias: "90 DÍAS · TRATAMIENTO COMPLETO", precio: 119900, label: "2 Frascos" },
-  "3": { frascos: 3, dias: "135 DÍAS · 4,5 MESES", precio: 139900, label: "3 Frascos" },
+  "2": { frascos: 2, dias: "90 DÍAS · TRATAMIENTO COMPLETO", precio: 129900, label: "2 Frascos" },
+  "3": { frascos: 3, dias: "135 DÍAS · 4,5 MESES", precio: 169900, label: "3 Frascos" },
 };
 
 type Estado = "intro" | "preguntas" | "loading" | "resultado";

@@ -241,19 +241,19 @@ const PLANES = {
     dias: "90 DÍAS · TRATAMIENTO COMPLETO",
     frascos: 2,
     label: "2 Frascos",
-    precio: 119900,
+    precio: 129900,
     original: 179800,
-    perDia: 1332,
+    perDia: 1443,
     tag: { texto: "EL MÁS COMPRADO · 8 DE CADA 10", gold: false },
   },
   "3": {
     dias: "135 DÍAS · 4,5 MESES",
     frascos: 3,
     label: "3 Frascos",
-    precio: 139900,
+    precio: 169900,
     original: 269700,
-    perDia: 1036,
-    tag: { texto: "EL MÁS BARATO · $1.036/DÍA", gold: true },
+    perDia: 1258,
+    tag: { texto: "3.º FRASCO GRATIS · PAGAS 2", gold: true },
   },
 } as const;
 
@@ -801,7 +801,7 @@ export default function Page() {
                     <span className="v6b-op-dias">{p.frascos === 1 ? "45 días" : p.frascos === 2 ? "90 días" : "135 días"}</span>
                     <span className="v6b-op-precio">${p.precio.toLocaleString("es-CO")}</span>
                     <span className="v6b-op-sub">
-                      {k === "1" ? "precio por frasco" : k === "2" ? "el 2.º frasco a $30.000" : `$${porFrasco.toLocaleString("es-CO")} por frasco`}
+                      {k === "1" ? "precio por frasco" : k === "2" ? "el 2.º frasco a $40.000" : `$${porFrasco.toLocaleString("es-CO")} por frasco`}
                     </span>
                   </button>
                 );

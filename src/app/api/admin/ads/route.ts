@@ -38,7 +38,7 @@ function clasificarVariant(name: string): "A" | "B" | "—" {
 }
 
 // Estima cuántos frascos representa un AOV dado.
-// Precios: 1f=$89.900, 2f=$119.900, 3fA=$139.900, 3fB=$169.900
+// Precios públicos MI TIROIDES (desde 2-dic-2026, una sola escalera): 1f=$89.900, 2f=$129.900, 3f=$169.900 (3.º frasco gratis)
 function frascosPorAOV(aov: number): number {
   if (aov <= 0) return 1;
   if (aov < 105000) return 1;

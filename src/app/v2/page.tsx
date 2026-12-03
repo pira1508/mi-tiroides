@@ -235,7 +235,7 @@ const PLANES = {
     frascos: 2,
     label: "2 Frascos",
     precio: 129900,
-    original: 199800,
+    original: 179800,
     perDia: 1443,
     tag: { texto: "EL MÁS COMPRADO · 8 DE CADA 10", gold: false },
   },
@@ -243,10 +243,10 @@ const PLANES = {
     dias: "135 DÍAS · 4,5 MESES",
     frascos: 3,
     label: "3 Frascos",
-    precio: 159900,
-    original: 299700,
-    perDia: 1184,
-    tag: { texto: "EL MÁS BARATO · $1.184/DÍA", gold: true },
+    precio: 169900,
+    original: 269700,
+    perDia: 1258,
+    tag: { texto: "3.º FRASCO GRATIS · PAGAS 2", gold: true },
   },
 } as const;
 

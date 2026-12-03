@@ -308,19 +308,19 @@ const PLANES = {
     dias: "90 DÍAS · TRATAMIENTO COMPLETO",
     frascos: 2,
     label: "2 Frascos",
-    precio: 119900,
+    precio: 129900,
     original: 179800,
-    perDia: 1332,
+    perDia: 1443,
     tag: { texto: "EL MÁS COMPRADO · 8 DE CADA 10", gold: false },
   },
   "3": {
     dias: "135 DÍAS · 4,5 MESES",
     frascos: 3,
     label: "3 Frascos",
-    precio: 139900,
+    precio: 169900,
     original: 269700,
-    perDia: 1036,
-    tag: { texto: "EL MÁS BARATO · $1.036/DÍA", gold: true },
+    perDia: 1258,
+    tag: { texto: "3.º FRASCO GRATIS · PAGAS 2", gold: true },
   },
 } as const;
 
@@ -1653,7 +1653,7 @@ export default function Page() {
                 Cada frasco trae 90 cápsulas y alcanza para 45 días. Los cambios de fondo (cabello,
                 hinchazón, peso) se ven entre el segundo y el tercer mes, así que{" "}
                 <strong>2 frascos es el mínimo para que el tratamiento tenga sentido</strong>. El de 3
-                frascos cuesta solo $20.000 más que el de 2 y te deja tranquila 4 meses y medio — es
+                frascos cuesta solo $40.000 más que el de 2 y te deja tranquila 4 meses y medio — es
                 por eso que la mayoría termina eligiéndolo.
               </p>
             </details>
@@ -2291,8 +2291,8 @@ export default function Page() {
                         }}
                       >
                         {cantidad === "1"
-                          ? "+ $30.000 → pasa a 2 frascos y súmale 45 días de tratamiento"
-                          : "+ $20.000 → pasa a 3 frascos y súmale 45 días más"}
+                          ? "+ $40.000 → pasa a 2 frascos y súmale 45 días de tratamiento"
+                          : "+ $40.000 → pasa a 3 frascos y súmale 45 días más"}
                       </button>
                     )}
                   </div>
