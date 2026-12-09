@@ -105,7 +105,7 @@ const FAQ: [string, string][] = [
   ["¿Tiene registro INVIMA?", "Sí. Mi Tiroides Avanzado tiene registro INVIMA y se fabrica en Colombia."],
   ["¿Me sirve si me operaron y no tengo tiroides?", "Es un producto natural que aporta nutrientes; no reemplaza su medicamento. Muchas clientas operadas lo toman junto con su pastilla. Si tiene dudas, escríbanos por WhatsApp y le contamos."],
   ["¿Cómo pago?", "No paga nada ahora. Le llega a la casa y paga en efectivo cuando lo recibe. El envío es gratis."],
-  ["¿Y si no noto el cambio?", "Tiene garantía de 90 días desde el día que lo recibe."],
+  ["¿Cómo funciona la garantía de 90 días?", "Si tomas Mi Tiroides como te indicamos (2 cápsulas al día, con el desayuno) y dentro de los 90 días desde que lo recibiste no notas cambios, nos escribes por WhatsApp. Una asesora te confirma la solicitud y te indica cómo devolver el último frasco que no hayas abierto. Te reintegramos el valor de ese frasco por transferencia o Nequi. No aplica si ya abriste ese frasco o si no lo tomaste como se indica. Los frascos anteriores ya usados no se devuelven."],
 ];
 
 export function JeanContenido({
@@ -298,7 +298,8 @@ export function JeanContenido({
           <div className="hero-checks">
             <div>No paga nada hoy: paga en efectivo cuando lo recibe</div>
             <div>Envío gratis a toda Colombia · llega en 1-3 días</div>
-            <div><strong>Garantía de 90 días</strong> desde el día que lo recibe</div>
+            <div>Garantía de 90 días: si tomas Mi Tiroides como se indica y no notas cambios, devuelves el último frasco sin abrir y te reintegramos su valor.</div>
+            <div>Regalo: guía digital «Mis primeros 30 días con Mi Tiroides» · llega a tu WhatsApp cuando recibes tu pedido.</div>
             <div>Va con su pastilla, no la reemplaza</div>
           </div>
         </section>

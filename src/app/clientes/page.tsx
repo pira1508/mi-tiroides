@@ -799,7 +799,7 @@ export default function Page() {
             >
               ⏰ <strong>Tu metabolismo no espera.</strong> Cada semana sin
               tratar es otra semana de fatiga, caída de cabello y variaciones
-              en tu peso. Empezar hoy = primeros cambios en <strong>14 días</strong>.
+              en tu peso.
             </div>
 
             <button className="btn btn-block" onClick={openModal}>
@@ -808,7 +808,7 @@ export default function Page() {
             <div className="hero-checks">
               <div>Sin suscripción</div>
               <div>Envío gratis en tu primer pedido</div>
-              <div>Garantía de satisfacción 90 días</div>
+              <div>Garantía de 90 días: si tomas Mi Tiroides como se indica y no notas cambios, devuelves el último frasco sin abrir y te reintegramos su valor.</div>
             </div>
           </div>
         </div>
@@ -931,8 +931,7 @@ export default function Page() {
             </ul>
             <p className="estres-disclaimer">
               MI TIROIDES no es un ansiolítico. Es el soporte nutricional que tu tiroides necesita para
-              recuperarse del impacto del estrés crónico. Combínalo con sueño, movimiento y respiración —
-              y verás resultados reales en 60-90 días.
+              recuperarse del impacto del estrés crónico. Combínalo con sueño, movimiento y respiración.
             </p>
           </div>
         </div>
@@ -1020,7 +1019,7 @@ export default function Page() {
                   ["Hecho en Colombia + INVIMA", "yes", "yes", "no"],
                   ["Sin pago en dólares ni aduana", "yes", "yes", "no"],
                   ["Pago contra entrega", "yes", "no", "no"],
-                  ["Garantía 90 días", "yes", "no", "no"],
+                  ["Garantía de 90 días con condiciones", "yes", "no", "no"],
                 ].map(([feat, a, b, c]) => (
                   <tr key={feat as string}>
                     <td>{feat}</td>
@@ -1184,30 +1183,7 @@ export default function Page() {
         </div>
       </section>
 
-      {/* STATS RESULTADOS */}
-      <section className="section">
-        <div className="container">
-          <div className="eyebrow">Resultados reales</div>
-          <h2 className="h2">Lo que reportan nuestras clientas en 90 días</h2>
-          <div className="stats-grid">
-            {[
-              ["88%", "Reportan más energía y menos fatiga matutina al mes 2 de uso continuo"],
-              ["91%", "Notan menor caída del cabello tras 8 semanas"],
-              ["79%", "Sienten que su peso se estabiliza o baja sin cambios extremos en la dieta"],
-              ["94%", "Volverían a comprar y lo recomendarían a una amiga o familiar"],
-            ].map(([n, t]) => (
-              <div key={n} className="stat-card">
-                <div className="stat-num">{n}</div>
-                <p>{t}</p>
-              </div>
-            ))}
-          </div>
-          <p style={{ textAlign: "center", color: "var(--gris)", marginTop: 22, fontSize: 12 }}>
-            *Encuesta interna a clientas con 90 días de uso continuo. Resultados individuales varían.
-          </p>
-        </div>
-      </section>
-
+      
       {/* TESTIMONIOS LARGOS */}
       <section className="section section-beige" id="testimonios">
         <div className="container">
@@ -1247,7 +1223,7 @@ export default function Page() {
       <section className="section">
         <div className="container">
           <div className="eyebrow">Cómo se toma · Qué vas a sentir</div>
-          <h2 className="h2">Un ritual simple, cambios reales en 90 días</h2>
+          <h2 className="h2">Un ritual simple, cambios reales</h2>
           <p className="lead">
             <strong>2 cápsulas, 1 vez al día, con el desayuno.</strong> Eso es todo. Aquí te mostramos cuándo
             tomarlo y qué cambios reportan las mujeres que ya lo usan, semana a semana.
@@ -1387,6 +1363,10 @@ export default function Page() {
               </p>
             </details>
             <details>
+              <summary>¿Cómo funciona la garantía de 90 días?</summary>
+              <p>Si tomas Mi Tiroides como te indicamos (2 cápsulas al día, con el desayuno) y dentro de los 90 días desde que lo recibiste no notas cambios, nos escribes por WhatsApp. Una asesora te confirma la solicitud y te indica cómo devolver el último frasco que no hayas abierto. Te reintegramos el valor de ese frasco por transferencia o Nequi. No aplica si ya abriste ese frasco o si no lo tomaste como se indica. Los frascos anteriores ya usados no se devuelven.</p>
+            </details>
+            <details>
               <summary>¿Tiene registro INVIMA?</summary>
               <p>
                 Sí. MI TIROIDES Avanzado cuenta con registro INVIMA y se fabrica en Colombia bajo
@@ -1464,7 +1444,7 @@ export default function Page() {
             Sí, quiero empezar mi cambio HOY →
           </button>
           <p style={{ color: "#d6cdb3", marginTop: 16, fontSize: 14, fontStyle: "italic" }}>
-            Pago contra entrega · Llega en 24-72h · 90 días de garantía
+            Pago contra entrega · Llega en 24-72h
           </p>
         </div>
       </section>
@@ -1548,8 +1528,7 @@ export default function Page() {
                 }}
               >
                 ⏱️ <strong>Tu pedido sale despachado en las próximas 24h.</strong>{" "}
-                Empiezas el tratamiento esta semana = primeros cambios en{" "}
-                <strong>14 días</strong>.
+                
               </div>
             </div>
 
@@ -1932,7 +1911,7 @@ export default function Page() {
                         PEDIR AHORA — PAGO AL RECIBIR
                         <br />
                         <span style={{ fontSize: 13, opacity: .9, fontWeight: 500 }}>
-                          ${plan.precio.toLocaleString("es-CO")} · Envío gratis · Garantía 90 días
+                          ${plan.precio.toLocaleString("es-CO")} · Envío gratis
                         </span>
                       </>
                     )}

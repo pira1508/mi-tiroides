@@ -126,8 +126,12 @@ const NUTRIENTES = [
 
 const FAQ: { q: string; a: React.ReactNode }[] = [
   {
+    q: "¿Cómo funciona la garantía de 90 días?",
+    a: (<>Si tomas Mi Tiroides como te indicamos (2 cápsulas al día, con el desayuno) y dentro de los 90 días desde que lo recibiste no notas cambios, nos escribes por WhatsApp. Una asesora te confirma la solicitud y te indica cómo devolver el último frasco que no hayas abierto. Te reintegramos el valor de ese frasco por transferencia o Nequi. No aplica si ya abriste ese frasco o si no lo tomaste como se indica. Los frascos anteriores ya usados no se devuelven.</>),
+  },
+  {
     q: "¿Es otro de esos suplementos de TikTok?",
-    a: (<>No. MI TIROIDES tiene <strong>registro INVIMA</strong>, se fabrica en Colombia bajo Buenas Prácticas y se paga <strong>contra entrega</strong>. Si en <strong>90 días desde que lo recibe</strong> no nota el cambio, le devolvemos la plata. Sin devolver el frasco, sin preguntas.</>),
+    a: (<>No. MI TIROIDES tiene <strong>registro INVIMA</strong>, se fabrica en Colombia bajo Buenas Prácticas y se paga <strong>contra entrega</strong>. Las condiciones están en «¿Cómo funciona la garantía de 90 días?».</>),
   },
   {
     q: "¿Lo puedo tomar con mi Eutirox / levotiroxina?",
@@ -462,7 +466,7 @@ export default function SenalesPage({ config }: { config: Config }) {
         <div className="v6b-sticky">
           <div className="v6b-sticky-info">
             <strong>{plan.label} · ${plan.precio.toLocaleString("es-CO")}</strong>
-            Paga al recibir · Garantía 90 días
+            Paga al recibir
           </div>
           <button className="btn" onClick={openModal}>Pedir ahora</button>
         </div>
@@ -483,7 +487,6 @@ export default function SenalesPage({ config }: { config: Config }) {
               <div className="modal-pill">+6.600 pedidos entregados</div>
               <div className="modal-trustline">
                 <span>💵 Paga al recibir</span>
-                <span>🛡️ Garantía 90 días</span>
                 <span>🇨🇴 Hecho en Colombia</span>
               </div>
               <div
@@ -498,8 +501,7 @@ export default function SenalesPage({ config }: { config: Config }) {
                   lineHeight: 1.5,
                 }}
               >
-                🛡️ <strong>Garantía de 90 días desde el día que lo recibe.</strong>{" "}
-                Si no nota el cambio, le devolvemos la plata. Y va con su pastilla, no la reemplaza.
+                🛡️ Garantía de 90 días: si tomas Mi Tiroides como se indica y no notas cambios, devuelves el último frasco sin abrir y te reintegramos su valor. Y va con su pastilla, no la reemplaza.<br />Regalo: guía digital «Mis primeros 30 días con Mi Tiroides» · llega a tu WhatsApp cuando recibes tu pedido.
               </div>
             </div>
 
@@ -839,7 +841,7 @@ export default function SenalesPage({ config }: { config: Config }) {
                         PEDIR AHORA — PAGO AL RECIBIR
                         <br />
                         <span style={{ fontSize: 13, opacity: .9, fontWeight: 500 }}>
-                          ${plan.precio.toLocaleString("es-CO")} · Envío gratis · Garantía 90 días
+                          ${plan.precio.toLocaleString("es-CO")} · Envío gratis
                         </span>
                       </>
                     )}

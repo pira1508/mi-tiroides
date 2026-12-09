@@ -728,7 +728,8 @@ export default function Page() {
             <div className="hero-checks">
               <div>No paga nada hoy: paga en efectivo cuando lo recibe</div>
               <div>Envío gratis a toda Colombia · llega en 1-3 días</div>
-              <div><strong>Garantía de 90 días</strong> desde el día que lo recibe</div>
+              <div>Garantía de 90 días: si tomas Mi Tiroides como se indica y no notas cambios, devuelves el último frasco sin abrir y te reintegramos su valor.</div>
+              <div>Regalo: guía digital «Mis primeros 30 días con Mi Tiroides» · llega a tu WhatsApp cuando recibes tu pedido.</div>
               <div>Va con su pastilla, no la reemplaza</div>
               <div><strong>${Math.round(PLANES[cantidad].perDia).toLocaleString("es-CO")} al día</strong> con {PLANES[cantidad].frascos} {PLANES[cantidad].frascos === 1 ? "frasco" : "frascos"} — menos que un tinto</div>
             </div>
@@ -786,7 +787,7 @@ export default function Page() {
             </div>
             <div style={{ fontSize: 14, color: "var(--gris)" }}>
               <strong style={{ color: "var(--tinta)" }}>+6.600 pedidos entregados</strong>
-              <div>Pago contra entrega · Garantía 90 días</div>
+              <div>Pago contra entrega</div>
             </div>
           </div>
 
@@ -947,8 +948,7 @@ export default function Page() {
             </ul>
             <p className="estres-disclaimer">
               MI TIROIDES no es un afrodisíaco ni una pastilla para la pareja. Es el combustible que a su tiroides le falta
-              para que la energía alcance para todo: para usted y para los dos. Va con su Eutirox, no lo reemplaza. Dele 60-90 días
-              y nótelo usted misma.
+              para que la energía alcance para todo: para usted y para los dos. Va con su Eutirox, no lo reemplaza. Acompáñelo con sueño y movimiento.
             </p>
           </div>
         </div>
@@ -1036,7 +1036,7 @@ export default function Page() {
                   ["Hecho en Colombia + INVIMA", "yes", "yes", "no"],
                   ["Sin pago en dólares ni aduana", "yes", "yes", "no"],
                   ["Pago contra entrega", "yes", "no", "no"],
-                  ["Garantía 90 días desde la entrega", "yes", "no", "no"],
+                  ["Garantía de 90 días con condiciones", "yes", "no", "no"],
                 ].map(([feat, a, b, c]) => (
                   <tr key={feat as string}>
                     <td>{feat}</td>
@@ -1143,7 +1143,7 @@ export default function Page() {
           <div className="v2-despues">
             <Image src="/img/libido-despues.webp" alt="Pareja colombiana de cincuenta y pico caminando un domingo por el parque, ella riéndose tomada de su brazo" width={800} height={1000} />
             <div>
-              <div className="eyebrow">A los 90 días</div>
+              <div className="eyebrow">Después</div>
               <h2 className="h2" style={{ textAlign: "left" }}>Que vuelva a tener ganas de arreglarse para salir con él</h2>
               <p style={{ color: "var(--gris)", fontSize: 16, lineHeight: 1.6 }}>No es magia ni un afrodisíaco. Es energía que vuelve a alcanzar para lo último de la lista: para usted y para los dos.</p>
               <ul>
@@ -1240,7 +1240,7 @@ export default function Page() {
       <section className="section">
         <div className="container">
           <div className="eyebrow">Cómo se toma · Qué vas a sentir</div>
-          <h2 className="h2">Un ritual simple, cambios reales en 90 días</h2>
+          <h2 className="h2">Un ritual simple, cambios reales</h2>
           <p className="lead">
             <strong>2 cápsulas, 1 vez al día, con el desayuno.</strong> Eso es todo. Aquí le mostramos cuándo
             tomarlo y qué cambios reportan las mujeres que ya lo usan, semana a semana.
@@ -1343,12 +1343,10 @@ export default function Page() {
       <section className="section">
         <div className="container">
           <div className="v2-garantia">
-            <h3>Garantía de 90 días desde el día que lo recibe</h3>
-            <p className="v2-gsub">El riesgo lo corremos nosotros, no usted. Así funciona:</p>
+            <h3>¿Cómo funciona la garantía de 90 días?</h3>
+            <p className="v2-gsub">Garantía de 90 días: si tomas Mi Tiroides como se indica y no notas cambios, devuelves el último frasco sin abrir y te reintegramos su valor.</p>
             <div className="v2-pasos">
               <div className="v2-paso"><b>1. Lo recibe y lo paga</b>En efectivo, en su casa, cuando el repartidor se lo entrega. Hoy no paga nada.</div>
-              <div className="v2-paso"><b>2. Lo toma 90 días</b>Los 90 días empiezan el día que lo recibe, no el día que lo pide.</div>
-              <div className="v2-paso"><b>3. Si no nota el cambio, nos escribe</b>Un WhatsApp. Sin devolver el frasco, sin preguntas. Le devolvemos la plata en máximo 3 días hábiles.</div>
             </div>
             <p className="v2-gfoot">Más de 6.600 pedidos entregados en 511 municipios. Registro INVIMA. Hecho en Colombia.</p>
           </div>
@@ -1366,9 +1364,7 @@ export default function Page() {
               <summary>¿Es otro de esos suplementos de TikTok?</summary>
               <p>
                 No. MI TIROIDES tiene <strong>registro INVIMA</strong>, se fabrica en Colombia bajo Buenas
-                Prácticas y se paga <strong>contra entrega</strong>. Si en
-                <strong> 90 días desde que lo recibe</strong> no nota el cambio, le devolvemos la plata.
-                Sin devolver el frasco, sin preguntas.
+                Prácticas y se paga <strong>contra entrega</strong>. Las condiciones están en «¿Cómo funciona la garantía de 90 días?».
               </p>
             </details>
             <details>
@@ -1392,7 +1388,7 @@ export default function Page() {
               <p>
                 Porque no es lo mismo. Aquí paga por una <strong>fórmula específica con dosis que sí
                 sirven</strong> (yodo + selenio juntos), más el <strong>acompañamiento de Camila por
-                WhatsApp</strong> y la <strong>garantía de 90 días</strong>. Un genérico barato rara vez
+                WhatsApp</strong> y la <strong>garantía</strong>. Un genérico barato rara vez
                 trae eso.
               </p>
             </details>
@@ -1434,6 +1430,10 @@ export default function Page() {
                 No. Es una compra única. Usted decide cuándo volver a pedir. Sin cargos automáticos.
                 Paga contra entrega cuando el producto llega a su puerta.
               </p>
+            </details>
+            <details>
+              <summary>¿Cómo funciona la garantía de 90 días?</summary>
+              <p>Si tomas Mi Tiroides como te indicamos (2 cápsulas al día, con el desayuno) y dentro de los 90 días desde que lo recibiste no notas cambios, nos escribes por WhatsApp. Una asesora te confirma la solicitud y te indica cómo devolver el último frasco que no hayas abierto. Te reintegramos el valor de ese frasco por transferencia o Nequi. No aplica si ya abriste ese frasco o si no lo tomaste como se indica. Los frascos anteriores ya usados no se devuelven.</p>
             </details>
             <details>
               <summary>¿Tiene registro INVIMA?</summary>
@@ -1511,7 +1511,7 @@ export default function Page() {
             Sí, quiero recuperar mis ganas →
           </button>
           <p style={{ color: "#d6cdb3", marginTop: 16, fontSize: 14, fontStyle: "italic" }}>
-            Pago contra entrega · Llega en 1-3 días · Garantía de 90 días desde la entrega
+            Pago contra entrega · Llega en 1-3 días
           </p>
         </div>
       </section>
@@ -1569,7 +1569,7 @@ export default function Page() {
         <div className="v6b-sticky">
           <div className="v6b-sticky-info">
             <strong>{PLANES[cantidad].label} · ${PLANES[cantidad].precio.toLocaleString("es-CO")}</strong>
-            Paga al recibir · Garantía 90 días
+            Paga al recibir
           </div>
           <button className="btn" onClick={openModal}>Pedir ahora</button>
         </div>
@@ -1590,7 +1590,6 @@ export default function Page() {
               <div className="modal-pill">+6.600 pedidos entregados</div>
               <div className="modal-trustline">
                 <span>💵 Paga al recibir</span>
-                <span>🛡️ Garantía 90 días</span>
                 <span>🇨🇴 Hecho en Colombia</span>
               </div>
               {/* Gancho urgencia dentro del modal — el momento más crítico */}
@@ -1606,8 +1605,7 @@ export default function Page() {
                   lineHeight: 1.5,
                 }}
               >
-                🛡️ <strong>Garantía de 90 días desde el día que lo recibe.</strong>{" "}
-                Si no nota el cambio, le devolvemos la plata. Y va con su pastilla, no la reemplaza.
+                🛡️ Garantía de 90 días: si tomas Mi Tiroides como se indica y no notas cambios, devuelves el último frasco sin abrir y te reintegramos su valor. Y va con su pastilla, no la reemplaza.<br />Regalo: guía digital «Mis primeros 30 días con Mi Tiroides» · llega a tu WhatsApp cuando recibes tu pedido.
               </div>
             </div>
 
@@ -1990,7 +1988,7 @@ export default function Page() {
                         PEDIR AHORA — PAGO AL RECIBIR
                         <br />
                         <span style={{ fontSize: 13, opacity: .9, fontWeight: 500 }}>
-                          ${plan.precio.toLocaleString("es-CO")} · Envío gratis · Garantía 90 días
+                          ${plan.precio.toLocaleString("es-CO")} · Envío gratis
                         </span>
                       </>
                     )}

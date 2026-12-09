@@ -62,7 +62,7 @@ const HERO_IMAGES = [
   // UNA sola imagen con 4 personas (rejilla 2x2), un síntoma cada una.
   // Van ARREGLADAS en las dos mitades — peinadas, ropa de calle, luz de día.
   // El síntoma se muestra con props y con la mirada, nunca "recién levantada".
-  { src: "/img/ba-sras-4.webp", alt: "4 mujeres, 4 síntomas: hinchazón, cara hinchada, caída de cabello y cansancio — antes y a los 90 días" },
+  { src: "/img/ba-sras-4.webp", alt: "4 mujeres, 4 síntomas: hinchazón, cara hinchada, caída de cabello y cansancio — antes y después" },
   { src: "/img/hero-1.webp", alt: "¿Llevas años cansada pensando que es la edad? Síntomas de tiroides" },
   { src: "/img/hero-2.webp", alt: "Hormonas vs MI TIROIDES — repara la causa, no tapa el síntoma" },
   { src: "/img/hero-3.webp", alt: "MI TIROIDES fórmula con 6 ingredientes naturales y dosis" },
@@ -984,7 +984,7 @@ function Page() {
             >
               ⏰ <strong>Tu metabolismo no espera.</strong> Cada semana sin
               tratar es otra semana de fatiga, caída de cabello y variaciones
-              en tu peso. Empezar hoy = primeros cambios en <strong>14 días</strong>.
+              en tu peso.
             </div>
 
             <button className="btn btn-block" onClick={openModal}>
@@ -993,7 +993,8 @@ function Page() {
             <div className="hero-checks">
               <div>Sin suscripción</div>
               <div>Envío gratis en tu primer pedido</div>
-              <div>Garantía de satisfacción 90 días</div>
+              <div>Garantía de 90 días: si tomas Mi Tiroides como se indica y no notas cambios, devuelves el último frasco sin abrir y te reintegramos su valor.</div>
+              <div>Regalo: guía digital «Mis primeros 30 días con Mi Tiroides» · llega a tu WhatsApp cuando recibes tu pedido.</div>
             </div>
           </div>
         </div>
@@ -1165,7 +1166,7 @@ function Page() {
                   ["Hecho en Colombia + INVIMA", "yes", "yes", "no"],
                   ["Sin pago en dólares ni aduana", "yes", "yes", "no"],
                   ["Pago contra entrega", "yes", "no", "no"],
-                  ["Garantía 90 días", "yes", "no", "no"],
+                  ["Garantía de 90 días con condiciones", "yes", "no", "no"],
                 ].map(([feat, a, b, c]) => (
                   <tr key={feat as string}>
                     <td>{feat}</td>
@@ -1264,76 +1265,7 @@ function Page() {
       </section>
 
       {/* RESULTADOS + TESTIMONIOS FUSIONADOS — después del ritual */}
-      <section className="section section-beige" id="testimonios">
-        <div className="container">
-          <div className="eyebrow">Resultados reales · +2.500 colombianas</div>
-          <h2 className="h2">Lo que reportan nuestras clientas en 60 días</h2>
-          <div className="stats-grid" style={{ marginBottom: 36 }}>
-            {[
-              ["88%", "Más energía y menos fatiga matutina al mes 2"],
-              ["91%", "Menor caída del cabello tras 8 semanas"],
-              ["79%", "Peso más estable sin cambios extremos en la dieta"],
-              ["94%", "Volverían a comprar y lo recomendarían"],
-            ].map(([n, t]) => (
-              <div key={n} className="stat-card">
-                <div className="stat-num">{n}</div>
-                <p>{t}</p>
-              </div>
-            ))}
-          </div>
-
-          <div className={`ugc-square-scroller auto-scroll ${testiExpanded.size > 0 ? "is-paused" : ""}`}>
-            <div className="ugc-square-track">
-              {[...testiLargosShuffled, ...testiLargosShuffled].map((t, i) => {
-                const key = `largo-${t.foto}-${i}`;
-                const expanded = testiExpanded.has(key);
-                return (
-                  <div
-                    key={key}
-                    className={`ugc-square-card ${expanded ? "is-expanded" : ""}`}
-                  >
-                    <div className="ugc-square-foto">
-                      <Image
-                        src={t.foto}
-                        alt={t.nombre}
-                        width={400}
-                        height={400}
-                        loading="lazy"
-                        sizes="(max-width: 768px) 240px, 260px"
-                      />
-                    </div>
-                    <div className="ugc-square-body">
-                      <div className="stars" style={{ fontSize: 13, marginBottom: 6 }}>★★★★★</div>
-                      <div className="ugc-square-name">{t.nombre}</div>
-                      <div className="ugc-square-prof">{t.rol}</div>
-                      {!expanded ? (
-                        <p className="ugc-square-benefit">{t.tag}</p>
-                      ) : (
-                        <p className="ugc-square-full">“{t.texto}”</p>
-                      )}
-                      <button
-                        type="button"
-                        className="ugc-square-vermas"
-                        onClick={() => {
-                          setTestiExpanded((prev) => {
-                            const next = new Set(prev);
-                            if (next.has(key)) next.delete(key);
-                            else next.add(key);
-                            return next;
-                          });
-                        }}
-                      >
-                        {expanded ? "Ver menos ↑" : "Ver más →"}
-                      </button>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      </section>
-
+      
       {/* DOCTORA — bajada: después de testimonios, antes del asistente */}
       <section className="section">
         <div className="container">
@@ -1516,6 +1448,10 @@ function Page() {
               </p>
             </details>
             <details>
+              <summary>¿Cómo funciona la garantía de 90 días?</summary>
+              <p>Si tomas Mi Tiroides como te indicamos (2 cápsulas al día, con el desayuno) y dentro de los 90 días desde que lo recibiste no notas cambios, nos escribes por WhatsApp. Una asesora te confirma la solicitud y te indica cómo devolver el último frasco que no hayas abierto. Te reintegramos el valor de ese frasco por transferencia o Nequi. No aplica si ya abriste ese frasco o si no lo tomaste como se indica. Los frascos anteriores ya usados no se devuelven.</p>
+            </details>
+            <details>
               <summary>¿Tiene registro INVIMA?</summary>
               <p>
                 Sí. MI TIROIDES Avanzado cuenta con registro INVIMA y se fabrica en Colombia bajo
@@ -1639,8 +1575,7 @@ function Page() {
                 }}
               >
                 ⏱️ <strong>Tu pedido sale despachado en las próximas 24h.</strong>{" "}
-                Empiezas el tratamiento esta semana = primeros cambios en{" "}
-                <strong>14 días</strong>.
+                
               </div>
 
               {/* Recordatorio asistente — refuerzo de valor en el momento crítico */}
@@ -2046,7 +1981,7 @@ function Page() {
                         PEDIR AHORA — PAGO AL RECIBIR
                         <br />
                         <span style={{ fontSize: 13, opacity: .9, fontWeight: 500 }}>
-                          ${plan.precio.toLocaleString("es-CO")} · Envío gratis · Garantía 90 días
+                          ${plan.precio.toLocaleString("es-CO")} · Envío gratis
                         </span>
                       </>
                     )}

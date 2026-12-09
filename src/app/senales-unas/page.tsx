@@ -4,7 +4,7 @@ import { CONFIG_UNAS } from "../senales/configs";
 
 export const metadata: Metadata = {
   title: "Se toma su pastilla y aun así las uñas se le parten | MI TIROIDES",
-  description: "Pago contra entrega · envío a toda Colombia · garantía de 90 días.",
+  description: "Pago contra entrega · envío a toda Colombia.",
 };
 
 export default function Page() {

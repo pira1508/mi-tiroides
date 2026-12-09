@@ -589,7 +589,7 @@ function Resultado({
         </div>
 
         <div className="trust">
-          <p>✅ Garantía de satisfacción 60 días</p>
+          <p>✅ Garantía de 90 días: si tomas Mi Tiroides como se indica y no notas cambios, devuelves el último frasco sin abrir y te reintegramos su valor.</p>
           <p>🚚 Envío gratis a toda Colombia</p>
           <p>📞 Asesoría WhatsApp gratis</p>
         </div>

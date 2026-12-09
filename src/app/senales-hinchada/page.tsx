@@ -4,7 +4,7 @@ import { CONFIG_HINCHAZON } from "../senales/configs";
 
 export const metadata: Metadata = {
   title: "Se toma su pastilla juiciosa y aun así amanece hinchada | MI TIROIDES",
-  description: "Pago contra entrega · envío a toda Colombia · garantía de 90 días.",
+  description: "Pago contra entrega · envío a toda Colombia.",
 };
 
 export default function Page() {

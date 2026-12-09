@@ -4,7 +4,7 @@ import { CONFIG_CANSANCIO } from "../senales/configs";
 
 export const metadata: Metadata = {
   title: "Duerme 8 horas y aun así amanece agotada | MI TIROIDES",
-  description: "Pago contra entrega · envío a toda Colombia · garantía de 90 días.",
+  description: "Pago contra entrega · envío a toda Colombia.",
 };
 
 export default function Page() {
