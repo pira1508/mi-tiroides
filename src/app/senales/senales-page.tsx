@@ -52,7 +52,7 @@ declare global {
 const PLANES = {
   "1": { dias: "45 DÍAS", frascos: 1, label: "1 Frasco", precio: 89900, original: 89900, perDia: 1998, tag: null as null | { texto: string; gold?: boolean } },
   "2": { dias: "90 DÍAS · TRATAMIENTO COMPLETO", frascos: 2, label: "2 Frascos", precio: 129900, original: 179800, perDia: 1443, tag: { texto: "EL MÁS COMPRADO · 8 DE CADA 10", gold: false } },
-  "3": { dias: "135 DÍAS · 4,5 MESES", frascos: 3, label: "3 Frascos", precio: 169900, original: 269700, perDia: 1258, tag: { texto: "3.º FRASCO GRATIS · PAGAS 2", gold: true } },
+  "3": { dias: "135 DÍAS · 4,5 MESES", frascos: 3, label: "3 Frascos", precio: 169900, original: 269700, perDia: 1258, tag: { texto: "3.º A MENOS DE LA MITAD", gold: true } },
 } as const;
 type Cantidad = keyof typeof PLANES;
 

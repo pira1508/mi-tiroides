@@ -246,7 +246,7 @@ const PLANES = {
     precio: 169900,
     original: 269700,
     perDia: 1258,
-    tag: { texto: "3.º FRASCO GRATIS · PAGAS 2", gold: true },
+    tag: { texto: "3.º A MENOS DE LA MITAD", gold: true },
   },
 } as const;
 
