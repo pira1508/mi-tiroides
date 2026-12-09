@@ -348,7 +348,7 @@ const ANGULOS: Record<"cabello" | "validacion" | "niebla", { h1: string; sub: st
   },
   validacion: {
     h1: "No es floja. No está loca. Es su tiroides.",
-    sub: "Tiene 30 y tantos, toma su pastilla todos los días y aun así se le cae el pelo, vive con niebla mental y le dicen que es floja. Aunque su examen diga “normal”, algo no está bien. Selenio, yodo, zinc, L-tirosina, B12 y D3: los nutrientes que su pastilla no trae, en una sola cápsula.",
+    sub: "Tiene 30 y tantos, toma su pastilla todos los días y aun así se le cae el pelo, vive con niebla mental y le dicen que es floja. Aunque su examen diga “normal”, algo no está bien. Selenio, yodo, zinc, L-tirosina, B12 y D3: los nutrientes que su pastilla no trae, en 2 cápsulas al día.",
   },
   niebla: {
     h1: "La niebla mental también es de su tiroides.",
@@ -950,7 +950,7 @@ export default function Page() {
                   ["Aporta los nutrientes que usa la tiroides", "yes", "no", "mid"],
                   ["Selenio + Zinc + D3 incluidos", "yes", "no", "yes"],
                   ["Selenio + zinc para la conversión T4 → T3", "yes", "no", "yes"],
-                  ["Una sola cápsula al día", "yes", "yes", "no"],
+                  ["Todo en 2 cápsulas al día", "yes", "yes", "no"],
                   ["Notificación Sanitaria ARCSA", "yes", "yes", "no"],
                   ["Sin tarjeta ni aduana", "yes", "yes", "no"],
                   ["Pago contra entrega", "yes", "no", "no"],

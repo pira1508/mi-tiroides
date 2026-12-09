@@ -383,7 +383,7 @@ const TESTI_LARGOS = [
 const ANGULOS: Record<"apaga" | "esposa" | "peso", { h1: string; sub: string }> = {
   apaga: {
     h1: "No es la edad. Es tu tiroides.",
-    sub: "Te levantas y ya estás cansado. Llegas del trabajo y te desplomas, sin fuerzas ni para tu propia familia. Y cuando por fin te revisas, te dicen que “todo salió normal”… pero tú sabes que algo se apagó por dentro. No es la edad ni el trabajo: tu tiroides trabaja a media máquina y tu pastilla no le da el selenio, el zinc y el yodo que necesita para volver a encender. MI TIROIDES sí — los 6 nutrientes que te faltan, en una sola cápsula. Va con tu pastilla, no la reemplaza.",
+    sub: "Te levantas y ya estás cansado. Llegas del trabajo y te desplomas, sin fuerzas ni para tu propia familia. Y cuando por fin te revisas, te dicen que “todo salió normal”… pero tú sabes que algo se apagó por dentro. No es la edad ni el trabajo: tu tiroides trabaja a media máquina y tu pastilla no le da el selenio, el zinc y el yodo que necesita para volver a encender. MI TIROIDES sí — los 6 nutrientes que te faltan, en 2 cápsulas al día. Va con tu pastilla, no la reemplaza.",
   },
   esposa: {
     h1: "¿Tu esposo ya no es el mismo?",
@@ -1062,7 +1062,7 @@ export default function Page() {
                   ["Apoya la causa, no solo síntoma", "yes", "no", "mid"],
                   ["Selenio + Zinc + D3 incluidos", "yes", "no", "yes"],
                   ["Mejora conversión T4 → T3", "yes", "no", "yes"],
-                  ["Una sola cápsula al día", "yes", "yes", "no"],
+                  ["Todo en 2 cápsulas al día", "yes", "yes", "no"],
                   ["Hecho en Colombia + INVIMA", "yes", "yes", "no"],
                   ["Sin pago en dólares ni aduana", "yes", "yes", "no"],
                   ["Pago contra entrega", "yes", "no", "no"],

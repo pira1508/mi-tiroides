@@ -356,7 +356,7 @@ const ANGULOS: Record<"cabello" | "validacion" | "niebla", { h1: string; sub: st
   },
   validacion: {
     h1: "No eres floja. No estás loca. Es tu tiroides.",
-    sub: "Tienes 30 y tantos, tomas tu pastilla juiciosa y aun así: se te cae el pelo, vives en niebla mental y te dicen “floja”. Aunque tu examen diga “normal”, algo no está bien. Selenio, yodo, zinc, L-tirosina, B12 y D3 — los nutrientes que tu pastilla no trae, en una sola cápsula.",
+    sub: "Tienes 30 y tantos, tomas tu pastilla juiciosa y aun así: se te cae el pelo, vives en niebla mental y te dicen “floja”. Aunque tu examen diga “normal”, algo no está bien. Selenio, yodo, zinc, L-tirosina, B12 y D3 — los nutrientes que tu pastilla no trae, en 2 cápsulas al día.",
   },
   niebla: {
     h1: "Tu cabeza volvió: adiós a la niebla mental de la tiroides.",
@@ -1024,7 +1024,7 @@ export default function Page() {
                   ["Apoya la causa, no solo síntoma", "yes", "no", "mid"],
                   ["Selenio + Zinc + D3 incluidos", "yes", "no", "yes"],
                   ["Mejora conversión T4 → T3", "yes", "no", "yes"],
-                  ["Una sola cápsula al día", "yes", "yes", "no"],
+                  ["Todo en 2 cápsulas al día", "yes", "yes", "no"],
                   ["Hecho en Colombia + INVIMA", "yes", "yes", "no"],
                   ["Sin pago en dólares ni aduana", "yes", "yes", "no"],
                   ["Pago contra entrega", "yes", "no", "no"],

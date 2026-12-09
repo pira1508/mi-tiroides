@@ -903,7 +903,7 @@ export default function Page() {
                   ["Aporta los nutrientes que usa la tiroides", "yes", "no", "mid"],
                   ["Selenio + Zinc + D3 incluidos", "yes", "no", "yes"],
                   ["Selenio + zinc para la conversión T4 → T3", "yes", "no", "yes"],
-                  ["Una sola cápsula al día", "yes", "yes", "no"],
+                  ["Todo en 2 cápsulas al día", "yes", "yes", "no"],
                   ["Notificación Sanitaria ARCSA", "yes", "yes", "no"],
                   ["Sin tarjeta ni aduana", "yes", "yes", "no"],
                   ["Pago contra entrega", "yes", "no", "no"],

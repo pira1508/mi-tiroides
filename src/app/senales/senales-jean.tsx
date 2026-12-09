@@ -236,7 +236,7 @@ export function JeanContenido({
         </section>
 
         <section className="sn-bloque sn-producto">
-          <h2 className="sn-h2">Lo que encontré: los 6 en una sola cápsula</h2>
+          <h2 className="sn-h2">Lo que encontré: los 6 en 2 cápsulas al día</h2>
           <div className="sn-prod-fila">
             <Image src={`${IMG}/bundle-1.webp`} alt="Frasco de Mi Tiroides Avanzado, 90 cápsulas vegetales" width={300} height={300} className="sn-prod-img" />
             <div className="sn-texto">

@@ -139,7 +139,7 @@ const FAQ: { q: string; a: React.ReactNode }[] = [
   },
   {
     q: "¿Qué lo diferencia de un multivitamínico?",
-    a: (<>Un multivitamínico reparte un poco de todo. Este trae <strong>dosis específicas para la tiroides</strong>: selenio 200 mcg, yodo 150 mcg, zinc, L-tirosina, B12 y D3, en una sola cápsula.</>),
+    a: (<>Un multivitamínico reparte un poco de todo. Este trae <strong>dosis específicas para la tiroides</strong>: selenio 200 mcg, yodo 150 mcg, zinc, L-tirosina, B12 y D3, en 2 cápsulas al día.</>),
   },
   {
     q: "¿Cuándo veo resultados?",

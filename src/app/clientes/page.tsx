@@ -771,7 +771,7 @@ export default function Page() {
             <p style={{ color: "var(--gris)", fontSize: 16, margin: "0 0 12px" }}>
               El primer suplemento colombiano formulado para acompañar la tiroides cuando el estrés
               crónico la tiene fuera de balance. Selenio, yodo, zinc, L-tirosina, B12 y D3 — los
-              nutrientes que el cortisol consume primero, todo en una sola cápsula.
+              nutrientes que el cortisol consume primero, todo en 2 cápsulas al día.
             </p>
             <div className="badges">
               <span className="badge">Vegano</span>
@@ -1015,7 +1015,7 @@ export default function Page() {
                   ["Apoya la causa, no solo síntoma", "yes", "no", "mid"],
                   ["Selenio + Zinc + D3 incluidos", "yes", "no", "yes"],
                   ["Mejora conversión T4 → T3", "yes", "no", "yes"],
-                  ["Una sola cápsula al día", "yes", "yes", "no"],
+                  ["Todo en 2 cápsulas al día", "yes", "yes", "no"],
                   ["Hecho en Colombia + INVIMA", "yes", "yes", "no"],
                   ["Sin pago en dólares ni aduana", "yes", "yes", "no"],
                   ["Pago contra entrega", "yes", "no", "no"],

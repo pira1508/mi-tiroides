@@ -360,7 +360,7 @@ const ANGULOS: Record<"agua" | "pastilla" | "secreto" | "esponja", { h1: string;
   },
   pastilla: {
     h1: "Su pastilla de la tiroides no trabaja sola.",
-    sub: "Toma la levotiroxina juiciosa y aun así vive hinchada, cansada y con el cuerpo pesado. Esa pastilla repone la hormona, pero no le da a su tiroides el selenio, yodo, zinc, L-tirosina, B12 y D3 que necesita para funcionar. En una sola cápsula. Va con su Eutirox, no lo reemplaza.",
+    sub: "Toma la levotiroxina juiciosa y aun así vive hinchada, cansada y con el cuerpo pesado. Esa pastilla repone la hormona, pero no le da a su tiroides el selenio, yodo, zinc, L-tirosina, B12 y D3 que necesita para funcionar. En 2 cápsulas al día. Va con su Eutirox, no lo reemplaza.",
   },
   secreto: {
     h1: "El secreto que nadie le dijo sobre su barriga.",
@@ -1047,7 +1047,7 @@ export default function Page() {
                   ["Apoya la causa, no solo síntoma", "yes", "no", "mid"],
                   ["Selenio + Zinc + D3 incluidos", "yes", "no", "yes"],
                   ["Mejora conversión T4 → T3", "yes", "no", "yes"],
-                  ["Una sola cápsula al día", "yes", "yes", "no"],
+                  ["Todo en 2 cápsulas al día", "yes", "yes", "no"],
                   ["Hecho en Colombia + INVIMA", "yes", "yes", "no"],
                   ["Sin pago en dólares ni aduana", "yes", "yes", "no"],
                   ["Pago contra entrega", "yes", "no", "no"],
