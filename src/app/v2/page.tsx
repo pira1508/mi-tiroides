@@ -66,7 +66,7 @@ const HERO_IMAGES = [
   { src: "/img/hero-1.webp", alt: "¿Llevas años cansada pensando que es la edad? Síntomas de tiroides" },
   { src: "/img/hero-2.webp", alt: "Hormonas vs MI TIROIDES — repara la causa, no tapa el síntoma" },
   { src: "/img/hero-3.webp", alt: "MI TIROIDES fórmula con 6 ingredientes naturales y dosis" },
-  { src: "/img/hero-4.webp", alt: "Tu energía vuelve paso a paso — timeline de 7 a 30 días" },
+  { src: "/img/hero-4.webp", alt: "Tu energía vuelve paso a paso — timeline de la semana 2 al mes 3" },
   { src: "/img/hero-5-v2.webp", alt: "Resultados reales y precio MI TIROIDES — pack 2 frascos" },
 ];
 
@@ -92,19 +92,19 @@ const SIN_CARA = [
   {
     src: "/img/sincara-4.webp",
     titulo: "Domingo en familia",
-    momento: "Día 14",
+    momento: "Semanas 2-4",
     caption: "Empieza el cambio: te despiertas con menos pesadez, las mañanas dejan de ser una lucha.",
   },
   {
     src: "/img/sincara-5.webp",
     titulo: "Marca tu progreso",
-    momento: "Día 30",
-    caption: "Energía estable durante el día. Menos siesta de las 3pm. Empiezas a notar el cabello con más fuerza.",
+    momento: "Semanas 6-8",
+    caption: "Energía estable durante el día. Menos siesta de las 3pm. Y el cabello empieza a verse con más fuerza.",
   },
   {
     src: "/img/sincara-6.webp",
     titulo: "Cierra tu día",
-    momento: "Día 60-90",
+    momento: "Mes 3",
     caption: "Duermes mejor. La hinchazón al despertar se va. Tu metabolismo y tu humor empiezan a sostenerse solos.",
   },
 ];
@@ -227,7 +227,7 @@ const PLANES = {
     label: "1 Frasco",
     precio: 89900,
     original: 89900,
-    perDia: 1998,
+    perDia: 2000,
     tag: null as null | { texto: string; gold?: boolean },
   },
   "2": {
@@ -245,7 +245,7 @@ const PLANES = {
     label: "3 Frascos",
     precio: 169900,
     original: 269700,
-    perDia: 1258,
+    perDia: 1259,
     tag: { texto: "3.º A MENOS DE LA MITAD", gold: true },
   },
 } as const;
@@ -862,7 +862,7 @@ function Page() {
             >
               ⏰ <strong>Tu metabolismo no espera.</strong> Cada semana sin
               tratar es otra semana de fatiga, caída de cabello y variaciones
-              en tu peso.
+              en tu peso. Empezar hoy = la energía se nota primero, <strong>entre 2 y 4 semanas</strong>.
             </div>
 
             <button className="btn btn-block" onClick={openModal}>
@@ -871,7 +871,7 @@ function Page() {
             <div className="hero-checks">
               <div>Sin suscripción</div>
               <div>Envío gratis en tu primer pedido</div>
-              <div>Garantía de 90 días: si tomas Mi Tiroides como se indica y no notas cambios, devuelves el último frasco sin abrir y te reintegramos su valor.</div>
+              <div>Garantía de 90 días: si a los 3 meses no notas el cambio, te devolvemos el valor del último frasco sin abrir.</div>
               <div>Regalo: guía digital «Mis primeros 30 días con Mi Tiroides» · llega a tu WhatsApp cuando recibes tu pedido.</div>
             </div>
           </div>
@@ -995,7 +995,7 @@ function Page() {
             </ul>
             <p className="estres-disclaimer">
               MI TIROIDES no es un ansiolítico. Es el soporte nutricional que tu tiroides necesita para
-              recuperarse del impacto del estrés crónico. Combínalo con sueño, movimiento y respiración.
+              recuperarse del impacto del estrés crónico. Combínalo con sueño, movimiento y respiración, y verás resultados reales en 3 meses.
             </p>
           </div>
         </div>
@@ -1179,12 +1179,12 @@ function Page() {
                 d: "Las primeras clientas reportan despertarse con más energía y dejar de necesitar siesta a media tarde.",
               },
               {
-                tag: "Mes 2",
+                tag: "Semanas 6-8",
                 t: "Menos caída de cabello",
                 d: "Al recibir selenio, zinc y B12, los folículos capilares recuperan vitalidad y la caída disminuye.",
               },
               {
-                tag: "Meses 2-3",
+                tag: "Mes 3",
                 t: "Peso más estable",
                 d: "Al apoyar la conversión de T4 en T3 (la hormona activa), el metabolismo recupera su ritmo natural.",
               },
@@ -1289,7 +1289,7 @@ function Page() {
       <section className="section">
         <div className="container">
           <div className="eyebrow">Cómo se toma · Qué vas a sentir</div>
-          <h2 className="h2">Un ritual simple, cambios reales</h2>
+          <h2 className="h2">Un ritual simple, cambios reales en 3 meses</h2>
           <p className="lead">
             <strong>2 cápsulas, 1 vez al día, con el desayuno.</strong> Eso es todo. Aquí te mostramos cuándo
             tomarlo y qué cambios reportan las mujeres que ya lo usan, semana a semana.
@@ -1506,11 +1506,19 @@ function Page() {
           <p style={{ color: "#d6cdb3", marginBottom: 26 }}>
             Más de 2.500 mujeres colombianas ya están recuperando su energía con MI TIROIDES.
           </p>
+          <div style={{ maxWidth: 560, margin: "0 auto 28px" }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 10 }}>
+              <div style={{ background: "rgba(255,255,255,.08)", borderRadius: 12, padding: "12px 8px" }}><strong style={{ display: "block", color: "#fff", fontSize: 15 }}>Semanas 2-4</strong><span style={{ color: "#d6cdb3", fontSize: 13, lineHeight: 1.35 }}>La energía se nota primero</span></div>
+              <div style={{ background: "rgba(255,255,255,.08)", borderRadius: 12, padding: "12px 8px" }}><strong style={{ display: "block", color: "#fff", fontSize: 15 }}>Semanas 6-8</strong><span style={{ color: "#d6cdb3", fontSize: 13, lineHeight: 1.35 }}>El cabello empieza a responder</span></div>
+              <div style={{ background: "rgba(255,255,255,.08)", borderRadius: 12, padding: "12px 8px" }}><strong style={{ display: "block", color: "#fff", fontSize: 15 }}>Mes 3</strong><span style={{ color: "#d6cdb3", fontSize: 13, lineHeight: 1.35 }}>Cambios firmes</span></div>
+            </div>
+            <p style={{ color: "#d6cdb3", fontSize: 14, marginTop: 14 }}>Garantía de 90 días: si a los 3 meses no notas el cambio, te devolvemos el valor del último frasco sin abrir.</p>
+          </div>
           <button className="btn btn-light" onClick={openModal}>
             Sí, quiero empezar mi cambio HOY →
           </button>
           <p style={{ color: "#d6cdb3", marginTop: 16, fontSize: 14, fontStyle: "italic" }}>
-            Pago contra entrega · Llega en 24-72h
+            Pago contra entrega · Llega en 24-72h · Garantía de 90 días
           </p>
         </div>
       </section>
@@ -1594,7 +1602,7 @@ function Page() {
                 }}
               >
                 ⏱️ <strong>Tu pedido sale despachado en las próximas 24h.</strong>{" "}
-                
+                Empiezas el tratamiento esta semana: <strong>la energía se nota entre la semana 2 y la 4</strong>.
               </div>
             </div>
 
@@ -1689,7 +1697,7 @@ function Page() {
                           <div className="modal-plan-tach">${p.original.toLocaleString("es-CO")}</div>
                         )}
                         <div className="modal-plan-precio">${p.precio.toLocaleString("es-CO")}</div>
-                        <div className="modal-plan-perdia">${Math.round(p.perDia).toLocaleString("es-CO")} pesos día</div>
+                        <div className="modal-plan-perdia">≈ ${Math.round(p.perDia).toLocaleString("es-CO")} al día</div>
                       </button>
                     );
                   })}

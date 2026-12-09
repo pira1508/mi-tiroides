@@ -70,7 +70,7 @@ const HERO_RESTO = [
   // El síntoma se muestra con props y con la mirada, nunca "recién levantada".
   { src: "/img/hero-2.webp", alt: "Hormonas vs MI TIROIDES — repara la causa, no tapa el síntoma" },
   { src: "/img/hero-3.webp", alt: "MI TIROIDES fórmula con 6 ingredientes naturales y dosis" },
-  { src: "/img/hero-4.webp", alt: "Su energía vuelve paso a paso — timeline de 7 a 30 días" },
+  { src: "/img/hero-4.webp", alt: "Su energía vuelve paso a paso — timeline de la semana 2 al mes 3" },
   { src: "/img/hero-5.webp", alt: "Resultados reales y precio MI TIROIDES — pack 2 frascos" },
 ];
 
@@ -96,19 +96,19 @@ const SIN_CARA = [
   {
     src: "/img/sincara-4.webp",
     titulo: "Domingo en familia",
-    momento: "Día 14",
+    momento: "Semanas 2-4",
     caption: "Empieza el cambio: respira antes de contestar, y la primera pregunta del día ya no la saca de casillas.",
   },
   {
     src: "/img/sincara-5.webp",
     titulo: "Marque su progreso",
-    momento: "Día 30",
+    momento: "Semanas 6-8",
     caption: "Menos explosiones en la semana. Duerme y descansa. En su casa empiezan a notarlo antes que usted.",
   },
   {
     src: "/img/sincara-6.webp",
     titulo: "Cierre su día",
-    momento: "Día 60-90",
+    momento: "Mes 3",
     caption: "La memoria vuelve, el sueño descansa y la paciencia se sostiene sola. Vuelve a reconocerse.",
   },
 ];
@@ -231,7 +231,7 @@ const PLANES = {
     label: "1 Frasco",
     precio: 89900,
     original: 89900,
-    perDia: 1998,
+    perDia: 2000,
     tag: null as null | { texto: string; gold?: boolean },
   },
   "2": {
@@ -249,7 +249,7 @@ const PLANES = {
     label: "3 Frascos",
     precio: 169900,
     original: 269700,
-    perDia: 1258,
+    perDia: 1259,
     tag: { texto: "3.º A MENOS DE LA MITAD", gold: true },
   },
 } as const;
@@ -728,7 +728,7 @@ export default function Page() {
             <div className="hero-checks">
               <div>No paga nada hoy: paga en efectivo cuando lo recibe</div>
               <div>Envío gratis a toda Colombia · llega en 1-3 días</div>
-              <div>Garantía de 90 días: si tomas Mi Tiroides como se indica y no notas cambios, devuelves el último frasco sin abrir y te reintegramos su valor.</div>
+              <div>Garantía de 90 días: si a los 3 meses no notas el cambio, te devolvemos el valor del último frasco sin abrir.</div>
               <div>Regalo: guía digital «Mis primeros 30 días con Mi Tiroides» · llega a tu WhatsApp cuando recibes tu pedido.</div>
               <div>Va con su pastilla, no la reemplaza</div>
               <div><strong>${Math.round(PLANES[cantidad].perDia).toLocaleString("es-CO")} al día</strong> con {PLANES[cantidad].frascos} {PLANES[cantidad].frascos === 1 ? "frasco" : "frascos"} — menos que un tinto</div>
@@ -1123,8 +1123,8 @@ export default function Page() {
           <div className="beneficio-grid">
             {[
               { tag: "Semanas 2-4", t: "Menos explosiones", d: "Las primeras clientas reportan respirar antes de contestar y pasar la semana sin una sola pelea." },
-              { tag: "Mes 2", t: "Duerme y descansa", d: "Con la T3 llegando al cerebro, el sueño vuelve a reparar. Amanece de buen genio." },
-              { tag: "Meses 2-3", t: "La memoria vuelve", d: "Deja de perder el hilo y de olvidar las cosas, y eso quita una fuente de frustración." },
+              { tag: "Semanas 6-8", t: "Duerme y descansa", d: "Con la T3 llegando al cerebro, el sueño vuelve a reparar. Amanece de buen genio." },
+              { tag: "Mes 3", t: "La memoria vuelve", d: "Deja de perder el hilo y de olvidar las cosas, y eso quita una fuente de frustración." },
               { tag: "Uso continuo", t: "Vuelve a reconocerse", d: "B12 y D3 sostienen el ánimo. La gran mayoría reporta sentirse menos irritable, y en su casa lo notan." },
             ].map((b) => (
               <div key={b.t} className="beneficio-card">
@@ -1240,7 +1240,7 @@ export default function Page() {
       <section className="section">
         <div className="container">
           <div className="eyebrow">Cómo se toma · Qué vas a sentir</div>
-          <h2 className="h2">Un ritual simple, cambios reales</h2>
+          <h2 className="h2">Un ritual simple, cambios reales en 3 meses</h2>
           <p className="lead">
             <strong>2 cápsulas, 1 vez al día, con el desayuno.</strong> Eso es todo. Aquí le mostramos cuándo
             tomarlo y qué cambios reportan las mujeres que ya lo usan, semana a semana.
@@ -1344,7 +1344,7 @@ export default function Page() {
         <div className="container">
           <div className="v2-garantia">
             <h3>¿Cómo funciona la garantía de 90 días?</h3>
-            <p className="v2-gsub">Garantía de 90 días: si tomas Mi Tiroides como se indica y no notas cambios, devuelves el último frasco sin abrir y te reintegramos su valor.</p>
+            <p className="v2-gsub">Garantía de 90 días: si a los 3 meses no notas el cambio, te devolvemos el valor del último frasco sin abrir.</p>
             <div className="v2-pasos">
               <div className="v2-paso"><b>1. Lo recibe y lo paga</b>En efectivo, en su casa, cuando el repartidor se lo entrega. Hoy no paga nada.</div>
             </div>
@@ -1611,7 +1611,7 @@ export default function Page() {
                   lineHeight: 1.5,
                 }}
               >
-                🛡️ Garantía de 90 días: si tomas Mi Tiroides como se indica y no notas cambios, devuelves el último frasco sin abrir y te reintegramos su valor. Y va con su pastilla, no la reemplaza.<br />Regalo: guía digital «Mis primeros 30 días con Mi Tiroides» · llega a tu WhatsApp cuando recibes tu pedido.
+                🛡️ Garantía de 90 días: si a los 3 meses no notas el cambio, te devolvemos el valor del último frasco sin abrir. Y va con su pastilla, no la reemplaza.<br />Regalo: guía digital «Mis primeros 30 días con Mi Tiroides» · llega a tu WhatsApp cuando recibes tu pedido.
               </div>
             </div>
 
@@ -1702,7 +1702,7 @@ export default function Page() {
                           <div className="modal-plan-tach">${p.original.toLocaleString("es-CO")}</div>
                         )}
                         <div className="modal-plan-precio">${p.precio.toLocaleString("es-CO")}</div>
-                        <div className="modal-plan-perdia">${Math.round(p.perDia).toLocaleString("es-CO")} pesos día</div>
+                        <div className="modal-plan-perdia">≈ ${Math.round(p.perDia).toLocaleString("es-CO")} al día</div>
                       </button>
                     );
                   })}

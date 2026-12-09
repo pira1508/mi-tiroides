@@ -269,7 +269,7 @@ export function JeanContenido({
           <h2 className="sn-h2">Qué noté y cuándo</h2>
           <ol className="sn-linea">
             <li><strong>Semanas 2 a 4</strong><span>Me levantaba menos pesada. Dejé de necesitar la siesta de la tarde.</span></li>
-            <li><strong>Mes 2</strong><span>Menos pelo en el cepillo. La cara menos hinchada al despertar.</span></li>
+            <li><strong>Semanas 6 a 8</strong><span>Menos pelo en el cepillo. La cara menos hinchada al despertar.</span></li>
             <li><strong>Mes 3</strong><span>Las uñas, que fueron lo último en cambiar.</span></li>
           </ol>
           <p className="sn-nota">Es un tratamiento, no un milagro. Cada cuerpo va a su ritmo, y por eso casi todas empiezan con el de 2 frascos: son 90 días.</p>
@@ -298,7 +298,7 @@ export function JeanContenido({
           <div className="hero-checks">
             <div>No paga nada hoy: paga en efectivo cuando lo recibe</div>
             <div>Envío gratis a toda Colombia · llega en 1-3 días</div>
-            <div>Garantía de 90 días: si tomas Mi Tiroides como se indica y no notas cambios, devuelves el último frasco sin abrir y te reintegramos su valor.</div>
+            <div>Garantía de 90 días: si a los 3 meses no notas el cambio, te devolvemos el valor del último frasco sin abrir.</div>
             <div>Regalo: guía digital «Mis primeros 30 días con Mi Tiroides» · llega a tu WhatsApp cuando recibes tu pedido.</div>
             <div>Va con su pastilla, no la reemplaza</div>
           </div>

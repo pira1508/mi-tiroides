@@ -50,9 +50,9 @@ declare global {
 
 // Misma tabla de precios que v6b (la API la resuelve a v1 para estos orígenes).
 const PLANES = {
-  "1": { dias: "45 DÍAS", frascos: 1, label: "1 Frasco", precio: 89900, original: 89900, perDia: 1998, tag: null as null | { texto: string; gold?: boolean } },
+  "1": { dias: "45 DÍAS", frascos: 1, label: "1 Frasco", precio: 89900, original: 89900, perDia: 2000, tag: null as null | { texto: string; gold?: boolean } },
   "2": { dias: "90 DÍAS · TRATAMIENTO COMPLETO", frascos: 2, label: "2 Frascos", precio: 129900, original: 179800, perDia: 1443, tag: { texto: "EL MÁS COMPRADO · 8 DE CADA 10", gold: false } },
-  "3": { dias: "135 DÍAS · 4,5 MESES", frascos: 3, label: "3 Frascos", precio: 169900, original: 269700, perDia: 1258, tag: { texto: "3.º A MENOS DE LA MITAD", gold: true } },
+  "3": { dias: "135 DÍAS · 4,5 MESES", frascos: 3, label: "3 Frascos", precio: 169900, original: 269700, perDia: 1259, tag: { texto: "3.º A MENOS DE LA MITAD", gold: true } },
 } as const;
 type Cantidad = keyof typeof PLANES;
 
@@ -501,7 +501,7 @@ export default function SenalesPage({ config }: { config: Config }) {
                   lineHeight: 1.5,
                 }}
               >
-                🛡️ Garantía de 90 días: si tomas Mi Tiroides como se indica y no notas cambios, devuelves el último frasco sin abrir y te reintegramos su valor. Y va con su pastilla, no la reemplaza.<br />Regalo: guía digital «Mis primeros 30 días con Mi Tiroides» · llega a tu WhatsApp cuando recibes tu pedido.
+                🛡️ Garantía de 90 días: si a los 3 meses no notas el cambio, te devolvemos el valor del último frasco sin abrir. Y va con su pastilla, no la reemplaza.<br />Regalo: guía digital «Mis primeros 30 días con Mi Tiroides» · llega a tu WhatsApp cuando recibes tu pedido.
               </div>
             </div>
 
@@ -582,7 +582,7 @@ export default function SenalesPage({ config }: { config: Config }) {
                           <div className="modal-plan-tach">${p.original.toLocaleString("es-CO")}</div>
                         )}
                         <div className="modal-plan-precio">${p.precio.toLocaleString("es-CO")}</div>
-                        <div className="modal-plan-perdia">${Math.round(p.perDia).toLocaleString("es-CO")} pesos día</div>
+                        <div className="modal-plan-perdia">≈ ${Math.round(p.perDia).toLocaleString("es-CO")} al día</div>
                       </button>
                     );
                   })}
