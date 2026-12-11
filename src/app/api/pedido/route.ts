@@ -240,6 +240,8 @@ export async function POST(req: NextRequest) {
         utm_content: data.utm_content || undefined,
         utm_medium: data.utm_medium || undefined,
         referrer: data.referrer || undefined,
+        // 11-dic-2026: en el carrito eligió «Pagar en línea» (descuento $5.000 / $10.000). El CRM crea el link.
+        pago_anticipado: !esAbandono && data.pago_anticipado === true ? true : undefined,
         dedupeKey: `${pedido.cliente.telefono}-${pedido.plan.cantidad}`,
         // Navegador de la clienta (19-oct-2026): el CRM lo guarda para reportarle a Meta la compra
         // que se arma por autoguardado o por Camila, sin que ella oprima «Enviar». Meta exige el
@@ -256,7 +258,7 @@ export async function POST(req: NextRequest) {
       });
       if (!r.ok) {
         console.warn(`[${esAbandono ? "ABANDONO" : "PEDIDO"}] bot respondió`, r.status, await r.text());
-      } else if (variant === "clientes" && !esAbandono) {
+      } else if ((variant === "clientes" || data.pago_anticipado === true) && !esAbandono) {
         // Página de clientas = solo pago anticipado (13-nov-2026): el CRM devuelve el link de Wompi.
         try {
           const jr = await r.json();

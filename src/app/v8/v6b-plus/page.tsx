@@ -84,6 +84,10 @@ const LI_PATHS: Record<string, ReactNode> = {
   ciudad: <><path d="M4 20.5V9l5-3v14.5M9 20.5V4h7v16.5M16 10h4v10.5M3 20.5h18" /><path d="M11.5 8h2M11.5 11.5h2M11.5 15h2" /></>,
   brujula: <><circle cx="12" cy="12" r="8.5" /><path d="M15.5 8.5l-2 5-5 2 2-5z" /></>,
   check: <path d="M5 12.5l4.5 4.5L19 7.5" />,
+  candado: <><rect x="5" y="10.5" width="14" height="10" rx="2" /><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" /></>,
+  tarjeta: <><rect x="3" y="5.5" width="18" height="13" rx="2" /><path d="M3 10h18M7 15h3" /></>,
+  billete: <><rect x="3" y="6.5" width="18" height="11" rx="2" /><circle cx="12" cy="12" r="2.5" /><path d="M6.5 9.5v5M17.5 9.5v5" /></>,
+  sello: <><circle cx="12" cy="10" r="6" /><path d="M9.5 10l1.8 1.8 3.4-3.6M8.5 15.2 7 21l5-2.5 5 2.5-1.5-5.8" /></>,
   plato: <><circle cx="12" cy="12.5" r="7.5" /><circle cx="12" cy="12.5" r="4" /><path d="M3 4v5M5 4v5M4 9v11M20.5 4c-1.5 1-2 3-2 5h2v11" /></>,
 };
 function DobleCheckAzul() {
@@ -566,6 +570,9 @@ function UgcTrack() {
   );
 }
 
+// 11-dic · descuento por pagar en línea en el carrito (números redondos, decisión de Andrés)
+const DESC_LINEA: Record<string, number> = { "1": 5000, "2": 10000, "3": 10000 };
+
 // 11-dic · fecha estimada de llegada (4 a 7 días) para el carrito
 function rangoLlegada() {
   const f = (d: number) => {
@@ -586,6 +593,8 @@ export default function Page() {
   const [error, setError] = useState<string | null>(null);
   const [heroIdx, setHeroIdx] = useState(0);
   const [modalOpen, setModalOpen] = useState(false);
+  const [pagoLinea, setPagoLinea] = useState(false);
+  const [pagoUrl, setPagoUrl] = useState<string | null>(null);
   const [ingActivo, setIngActivo] = useState<Ingrediente | null>(null);
   const [depto, setDepto] = useState("");
   const [ciudad, setCiudad] = useState("");
@@ -851,6 +860,7 @@ export default function Page() {
       cantidad,
       variant: "v8",
       total: PLANES[cantidad as Cantidad].precio,
+      pago_anticipado: pagoLinea,
       empresa: empresaHoneypot,
       formLoadedAt,
       ...tracking,
@@ -875,6 +885,7 @@ export default function Page() {
 
     let pedidoId = `MIT-${Date.now().toString(36).toUpperCase()}`;
     let registroOk = false;
+    let linkPago: string | null = null;
 
     try {
       const res = await fetch("/api/pedido", {
@@ -888,6 +899,10 @@ export default function Page() {
         try {
           const j = await res.clone().json();
           if (j?.id) pedidoId = j.id;
+          // 11-dic: eligió pagar en línea → el CRM devuelve el link de Wompi con el descuento
+          if (pagoLinea && typeof j?.pago_url === "string" && j.pago_url.startsWith("https://checkout.wompi.co/")) {
+            linkPago = j.pago_url;
+          }
           // Backend marca valido=true solo cuando ciudad+depto están en lista oficial
           backendValido = j?.valido === true;
         } catch {}
@@ -914,8 +929,10 @@ export default function Page() {
 
     if (registroOk) {
       try { localStorage.removeItem(AUTOSAVE_KEY); } catch {}
-      setPedidoConfirmado({ id: pedidoId, total });
+      setPedidoConfirmado({ id: pedidoId, total: linkPago ? total - DESC_LINEA[cantidad] : total });
+      setPagoUrl(linkPago);
       setOk(true);
+      if (linkPago) setTimeout(() => { window.location.href = linkPago as string; }, 1600);
     } else {
       setError("No pudimos registrar tu pedido. Intenta de nuevo o escríbenos por WhatsApp.");
     }
@@ -1682,6 +1699,18 @@ export default function Page() {
                 <strong>MI TIROIDES</strong>
                 <span>Su pedido</span>
               </div>
+              {!ok && (
+                <div className="ck-rating">
+                  <span className="ck-avs" aria-hidden="true">
+                    {["rosa", "gladys", "lina", "carmenza"].map((n) => (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img key={n} src={`/v8/historias/av-${n}.webp`} alt="" />
+                    ))}
+                  </span>
+                  <span className="ck-stars" aria-label="4,8 de 5 estrellas">★★★★★</span>
+                  <span className="ck-rating-t"><b>4,8</b> · {DESPACHOS.pedidos} pedidos</span>
+                </div>
+              )}
             </div>
 
             {ok && pedidoConfirmado ? (
@@ -1690,9 +1719,20 @@ export default function Page() {
                 <h3 style={{ margin: "0 0 8px", color: "#1f3d2b" }}>
                   ¡Pedido recibido!
                 </h3>
-                <p style={{ color: "var(--gris)", margin: "0 0 14px", lineHeight: 1.5 }}>
-                  Le escribimos por WhatsApp en las próximas horas para confirmar la dirección y la fecha de entrega.
-                </p>
+                {pagoUrl ? (
+                  <div className="ck-pagar-ya">
+                    <p>Lo estamos llevando al <b>pago seguro de Wompi</b> (Nequi, PSE, Bancolombia o tarjeta).</p>
+                    <a className="btn btn-block ck-cta" href={pagoUrl}>
+                      Pagar ${pedidoConfirmado.total.toLocaleString("es-CO")} ahora
+                      <span>Ya tiene su descuento de ${DESC_LINEA[cantidad].toLocaleString("es-CO")}</span>
+                    </a>
+                    <small>El link también le llega a su WhatsApp.</small>
+                  </div>
+                ) : (
+                  <p style={{ color: "var(--gris)", margin: "0 0 14px", lineHeight: 1.5 }}>
+                    Le escribimos por WhatsApp en las próximas horas para confirmar la dirección y la fecha de entrega.
+                  </p>
+                )}
                 <div
                   style={{
                     background: "rgba(31, 61, 43, 0.06)",
@@ -1884,6 +1924,29 @@ export default function Page() {
                     </label>
                   )}
 
+                  {/* MÉTODO DE PAGO (11-dic): pagar en línea con descuento o pagar al recibir */}
+                  <div className="ck-pago" role="radiogroup" aria-label="Método de pago">
+                    <div className="ck-pago-tit">¿Cómo prefiere pagar?</div>
+                    <button type="button" role="radio" aria-checked={pagoLinea} className={`ck-pago-op${pagoLinea ? " on" : ""}`} onClick={() => setPagoLinea(true)}>
+                      <span className="of3-radio" aria-hidden="true" />
+                      <span className="ck-pago-txt">
+                        <b>Pagar en línea</b>
+                        <small>Nequi · PSE · Bancolombia · Tarjeta</small>
+                      </span>
+                      <span className="ck-pago-desc">Ahorre ${DESC_LINEA[cantidad].toLocaleString("es-CO")}</span>
+                    </button>
+                    <button type="button" role="radio" aria-checked={!pagoLinea} className={`ck-pago-op${!pagoLinea ? " on" : ""}`} onClick={() => setPagoLinea(false)}>
+                      <span className="of3-radio" aria-hidden="true" />
+                      <span className="ck-pago-txt">
+                        <b>Pagar al recibir</b>
+                        <small>En efectivo, cuando le llegue</small>
+                      </span>
+                    </button>
+                    {pagoLinea && (
+                      <p className="ck-pago-nota"><LineIc n="candado" /> Al confirmar la llevamos al pago seguro de Wompi (Bancolombia). No le pedimos datos por chat.</p>
+                    )}
+                  </div>
+
                   {/* RESUMEN */}
                   <div className="modal-summary ck-summary">
                     <div className="modal-summary-row">
@@ -1896,6 +1959,12 @@ export default function Page() {
                         <span>−${(plan.original - plan.precio).toLocaleString("es-CO")}</span>
                       </div>
                     )}
+                    {pagoLinea && (
+                      <div className="modal-summary-row ck-ahorro">
+                        <span>Pago en línea</span>
+                        <span>−${DESC_LINEA[cantidad].toLocaleString("es-CO")}</span>
+                      </div>
+                    )}
                     <div className="modal-summary-row">
                       <span>Envío</span>
                       <span className="ck-gratis">Gratis</span>
@@ -1903,10 +1972,20 @@ export default function Page() {
                     <div className="modal-summary-divider" />
                     <div className="modal-summary-row total">
                       <span>Total</span>
-                      <strong>${plan.precio.toLocaleString("es-CO")}</strong>
+                      <strong>${(plan.precio - (pagoLinea ? DESC_LINEA[cantidad] : 0)).toLocaleString("es-CO")}</strong>
                     </div>
                     <p className="ck-llega"><LineIc n="camion" /> Le llega {rangoLlegada()}</p>
                   </div>
+
+                  <figure className="ck-testi">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src="/v8/historias/av-gladys.webp" alt="" />
+                    <figcaption>
+                      <span className="ck-stars sm" aria-hidden="true">★★★★★</span>
+                      <q>Amanecía con la cara y los párpados hinchados. Hoy me miro y me veo descansada.</q>
+                      <small>Gladys, 51 · Medellín · <span className="ck-verif"><LineIc n="check" /> Compra verificada</span></small>
+                    </figcaption>
+                  </figure>
 
                   <label className="ck-compromiso">
                     <input type="checkbox" defaultChecked />
@@ -1919,12 +1998,24 @@ export default function Page() {
                     title={!formValido ? "Complete todos los campos para continuar" : undefined}>
                     {enviando ? "Enviando…" : (
                       <>
-                        Confirmar pedido · ${plan.precio.toLocaleString("es-CO")}
-                        <span>Envío gratis · le escribimos por WhatsApp</span>
+                        {pagoLinea
+                          ? <>Ir a pagar · ${(plan.precio - DESC_LINEA[cantidad]).toLocaleString("es-CO")}<span>Pago seguro · envío gratis</span></>
+                          : <>Confirmar pedido · ${plan.precio.toLocaleString("es-CO")}<span>Envío gratis · le escribimos por WhatsApp</span></>}
                       </>
                     )}
                   </button>
                   <p className="ck-garantia"><LineIc n="escudo" /> <span><b>Pruébelo 90 días.</b> Si no nota el cambio, le devolvemos el valor del último frasco sin abrir.</span></p>
+                  <div className="ck-sellos">
+                    <span><LineIc n="candado" /><b>Compra segura</b>Datos protegidos</span>
+                    <span><LineIc n="sello" /><b>Registro INVIMA</b>Hecho en Colombia</span>
+                    <span><LineIc n="camion" /><b>Envío gratis</b>4 a 7 días</span>
+                  </div>
+                  <div className="ck-medios" aria-label="Medios de pago">
+                    <span>Nequi</span><span>PSE</span><span>Bancolombia</span><span>Visa</span><span>Mastercard</span><span>Efectivo</span>
+                  </div>
+                  <a className="ck-ayuda" href="https://wa.me/573237451763?text=Hola%2C%20tengo%20una%20duda%20con%20mi%20pedido%20de%20MI%20TIROIDES" target="_blank" rel="noopener noreferrer">
+                    <LineIc n="chat" /> ¿Dudas? Escríbanos por WhatsApp
+                  </a>
                 </form>
               </>
             )}
