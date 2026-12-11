@@ -442,8 +442,11 @@ export default function Checkout() {
 
                 <TestiTrack />
 
-                <a className="ck-ayuda" href={`https://wa.me/${WA}?text=${encodeURIComponent("Hola, tengo una duda con mi pedido de MI TIROIDES")}`} target="_blank" rel="noopener noreferrer">
-                  <LineIc n="chat" /> ¿Dudas? Escríbanos por WhatsApp
+                <a className="ckp-camila" href={`https://wa.me/${WA}?text=${encodeURIComponent(`Hola Camila, estoy en la página de pago de MI TIROIDES y tengo una duda (${plan.frascos} ${plan.frascos === 1 ? "frasco" : "frascos"})`)}`} target="_blank" rel="noopener noreferrer">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/v8/av-camila.webp" alt="" />
+                  <span><b>¿Tiene dudas? Hable con Camila</b><small>Asesora de MI TIROIDES · responde por WhatsApp</small></span>
+                  <LineIc n="chat" />
                 </a>
               </form>
             </>
