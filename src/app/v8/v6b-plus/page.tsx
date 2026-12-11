@@ -189,6 +189,7 @@ function Mark({ v }: { v: string }) {
 
 type Ingrediente = {
   n: string;
+  noticia?: { url: string; medio: string; titulo: string };
   corto?: string;
   ayuda?: string;
   d: string;
@@ -202,6 +203,7 @@ type Ingrediente = {
 const INGREDIENTES: Ingrediente[] = [
   {
     n: "Selenio",
+    noticia: { url: "https://www.infobae.com/salud/2026/06/26/hipotiroidismo-y-enfermedad-de-hashimoto-que-alimentos-incorporar-y-cuales-limitar-segun-la-ciencia/", medio: "Infobae", titulo: "Hipotiroidismo y Hashimoto: qué alimentos incorporar, según la ciencia" },
     corto: "Repone lo que el estrés gasta",
     ayuda: "Repone lo que el estrés le drena cada día.",
     d: "200 mcg",
@@ -218,6 +220,7 @@ const INGREDIENTES: Ingrediente[] = [
   },
   {
     n: "Yodo",
+    noticia: { url: "https://www.infobae.com/salud/2026/11/18/cual-es-el-rol-del-yodo-en-el-organismo-y-por-que-es-clave-en-el-funcionamiento-de-la-tiroides/", medio: "Infobae", titulo: "Por qué el yodo es clave en el funcionamiento de la tiroides" },
     corto: "Repone sus reservas",
     ayuda: "Repone las reservas que se gastan cuando vive en alerta.",
     d: "150 mcg",
@@ -234,6 +237,7 @@ const INGREDIENTES: Ingrediente[] = [
   },
   {
     n: "Zinc",
+    noticia: { url: "https://www.lanacion.com.ar/lifestyle/cuidado-cuerpo-belleza/los-5-nutrientes-indispensables-para-tener-una-tiroides-sana-nid27052024/", medio: "La Nación", titulo: "Los 5 nutrientes indispensables para tener una tiroides sana" },
     corto: "Ayuda a usar la hormona",
     ayuda: "Repone lo que el estrés le drena y ayuda a que su cuerpo use la hormona.",
     d: "15 mg",
@@ -250,6 +254,7 @@ const INGREDIENTES: Ingrediente[] = [
   },
   {
     n: "L-Tirosina",
+    noticia: { url: "https://www.infobae.com/salud/2018/05/25/hipo-e-hipertiroidismo-cuales-son-los-seis-nutrientes-esenciales-para-su-buen-funcionamiento/", medio: "Infobae", titulo: "Los seis nutrientes esenciales para el buen funcionamiento de la tiroides" },
     corto: "Materia prima de la hormona",
     ayuda: "Es la materia prima de la hormona tiroidea, clave cuando vive con estrés.",
     d: "500 mg",
@@ -266,6 +271,7 @@ const INGREDIENTES: Ingrediente[] = [
   },
   {
     n: "Vitamina B12",
+    noticia: { url: "https://www.semana.com/vida-moderna/articulo/hipotiroidismo-estas-son-las-mejores-vitaminas-para-combatir-la-enfermedad/202147/", medio: "Semana", titulo: "Hipotiroidismo: estas son las mejores vitaminas" },
     corto: "Contra el cansancio",
     ayuda: "Ayuda contra el cansancio de todos los días.",
     d: "500 mcg",
@@ -282,6 +288,7 @@ const INGREDIENTES: Ingrediente[] = [
   },
   {
     n: "Vitamina D3",
+    noticia: { url: "https://cnnespanol.cnn.com/2022/01/28/vitamina-d-aceite-pescado-prevenir-enfermedades-autoinmunes-trax/amp", medio: "CNN en Español", titulo: "La vitamina D puede ayudar a prevenir enfermedades autoinmunes" },
     corto: "Estabiliza el ánimo",
     ayuda: "Ayuda a estabilizar el ánimo y sus defensas.",
     d: "2000 UI",
@@ -1613,6 +1620,12 @@ export default function Page() {
                 <strong style={{ color: "var(--tinta)" }}>{ingActivo.resumen}</strong>
               </p>
               {ingActivo.ayuda && <p className="ing-ayuda"><b>Cómo la ayuda:</b> {ingActivo.ayuda}</p>}
+              {ingActivo.noticia && (
+                <a className="ing-noticia" href={ingActivo.noticia.url} target="_blank" rel="noopener noreferrer">
+                  <span className="ing-noticia-k">Lo dice la prensa · {ingActivo.noticia.medio}</span>
+                  <span className="ing-noticia-t">{ingActivo.noticia.titulo} →</span>
+                </a>
+              )}
               <h4 style={{ margin: "16px 0 6px", color: "var(--verde)" }}>¿Por qué se usa contra la tiroides?</h4>
               <p style={{ margin: 0, fontSize: 14, lineHeight: 1.6 }}>{ingActivo.porQue}</p>
               <h4 style={{ margin: "18px 0 6px", color: "var(--verde)" }}>Evidencia</h4>
