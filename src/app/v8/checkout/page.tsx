@@ -380,17 +380,6 @@ export default function Checkout() {
                   <small>Así el mensajero la encuentra a la primera</small>
                 </label>
 
-                {cantidad !== "3" && (
-                  <label className="ck-bump">
-                    <input type="checkbox" checked={false} onChange={(e) => { if (e.target.checked) setCantidad(cantidad === "1" ? "2" : "3"); }} />
-                    <span>
-                      <strong>Agregue 1 frasco más por solo $40.000</strong>
-                      <small>{cantidad === "1"
-                        ? "Pasa a 90 días y recibe el Programa 90 días Contigo: su menú y las llamadas de Camila."
-                        : "Pasa a 135 días: el tratamiento completo + 45 días más. Le sale a $1.259 al día."}</small>
-                    </span>
-                  </label>
-                )}
 
                 <h2 className="ckp-h">¿Cómo prefiere pagar?</h2>
                 <div className="ck-pago" role="radiogroup" aria-label="Método de pago">
