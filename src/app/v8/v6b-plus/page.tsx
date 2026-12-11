@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import "./v6b-plus.css";
 import { CapsulaPremium } from "./capsula-premium";
 import { MensajesSlider, HistoriasTrack, HISTORIAS } from "./secciones";
@@ -9,108 +10,20 @@ import { SintomasTest, CausaDiagrama } from "./sintomas";
 import { RESENAS_V8 } from "../resenas-data";
 import { DEPARTAMENTOS, NOMBRES_DEPARTAMENTOS } from "../../colombia";
 import { leerTracking, useCapturarTrackingOnMount } from "../../_use-tracking";
+import { sanitizarTelefonoCO, esCelularCOValido, formatearTelefono, AUTOSAVE_KEY, DESPACHOS, OFERTA_INFO, LineIc, PLANES, DESC_LINEA, rangoLlegada, type Cantidad, type FormDraft } from "../comun";
 
-// === Helpers de formulario ===
-function sanitizarTelefonoCO(raw: string): string {
-  let d = (raw || "").replace(/\D/g, "");
-  if (d.length === 12 && d.startsWith("57")) d = d.slice(2);
-  if (d.length === 11 && d.startsWith("57")) d = d.slice(2);
-  return d;
-}
-function esCelularCOValido(raw: string): boolean {
-  const d = sanitizarTelefonoCO(raw);
-  return /^3\d{9}$/.test(d);
-}
-function formatearTelefono(raw: string): string {
-  const d = sanitizarTelefonoCO(raw).slice(0, 10);
-  if (d.length <= 3) return d;
-  if (d.length <= 6) return `${d.slice(0,3)} ${d.slice(3)}`;
-  return `${d.slice(0,3)} ${d.slice(3,6)} ${d.slice(6)}`;
-}
 
-const AUTOSAVE_KEY = "mit_form_autosave_v1";
 
-// CIFRAS DE DESPACHO · CRM 10-dic-2026 (pedidos MT Colombia desde mayo, estados despachados).
-// Cambiar aquí si Andrés da una cifra histórica mayor (ventas previas al CRM).
-const DESPACHOS = {
-  pedidos: "+32.000",
-  frascos: "+21.000",
-  clientas: "10.282",
-  municipios: "910",
-  corte: "10-dic-2026",
-};
 
-// Oferta de la primera pantalla: costo por día, resultado esperado y beneficios por paquete (Andrés 10-dic).
-// Plazos según la regla: energía y sueño semanas 2-4 · hinchazón y cabello 6-8 · cambios firmes mes 3.
-const OFERTA_INFO: Record<"1" | "2" | "3", { dia: string; ahorro?: string; kicker: string; titulo: string; etapas: number; programa: boolean; extra?: string }> = {
-  "1": {
-    dia: "1.998",
-    kicker: "Con 1 frasco · 45 días",
-    titulo: "Nota los primeros cambios… y se queda a mitad de camino.",
-    etapas: 1,
-    programa: false,
-  },
-  "2": {
-    dia: "1.443",
-    ahorro: "$49.900",
-    kicker: "Su tratamiento completo · 90 días",
-    titulo: "Energía y cara deshinchada en 90 días.",
-    etapas: 3,
-    programa: true,
-  },
-  "3": {
-    dia: "1.259",
-    ahorro: "$99.800",
-    kicker: "Tratamiento completo + 45 días más",
-    titulo: "El cambio de los 90 días, y tiempo para que se quede.",
-    etapas: 3,
-    programa: true,
-    extra: "No se queda sin cápsulas justo cuando empieza a notar el cambio.",
-  },
-};
 // 11-dic · íconos de línea de la marca (reemplazan emojis en la oferta)
-const LI_PATHS: Record<string, ReactNode> = {
-  rayo: <path d="M13 3 5 13.5h6L10 21l8-11h-6z" />,
-  gota: <path d="M12 3.5c3.2 4 5.5 7 5.5 10a5.5 5.5 0 0 1-11 0c0-3 2.3-6 5.5-10z" />,
-  hoja: <><path d="M5 19c0-8 5-13.5 14-14-.5 9-6 14-14 14z" /><path d="M5 19 13 11" /></>,
-  tel: <path d="M6.5 3.5h3l1.5 4-2 1.3a11 11 0 0 0 6.2 6.2l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2z" />,
-  chat: <><path d="M4 18.5V7a2.5 2.5 0 0 1 2.5-2.5h11A2.5 2.5 0 0 1 20 7v7a2.5 2.5 0 0 1-2.5 2.5H8z" /><path d="M8.5 10h7M8.5 13h4.5" /></>,
-  escudo: <><path d="M12 3l7 3v5.5c0 4.3-3 7.6-7 9.5-4-1.9-7-5.2-7-9.5V6z" /><path d="M8.8 12.2l2.2 2.2 4.2-4.4" /></>,
-  camion: <><path d="M3 7h11v9H3z" /><path d="M14 10h4l3 3v3h-7" /><circle cx="7" cy="17.5" r="1.8" /><circle cx="17.5" cy="17.5" r="1.8" /></>,
-  grafica: <><path d="M4 20h16" /><path d="M7 16v-4M12 16V8M17 16v-7" /></>,
-  persona: <><circle cx="12" cy="8" r="3.8" /><path d="M4.5 20.5c.8-4 3.8-6.2 7.5-6.2s6.7 2.2 7.5 6.2" /></>,
-  pin: <><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z" /><circle cx="12" cy="10" r="2.4" /></>,
-  mapa: <><path d="M3.5 6.5l5.5-2 6 2 5.5-2v13l-5.5 2-6-2-5.5 2z" /><path d="M9 4.5v13M15 6.5v13" /></>,
-  ciudad: <><path d="M4 20.5V9l5-3v14.5M9 20.5V4h7v16.5M16 10h4v10.5M3 20.5h18" /><path d="M11.5 8h2M11.5 11.5h2M11.5 15h2" /></>,
-  brujula: <><circle cx="12" cy="12" r="8.5" /><path d="M15.5 8.5l-2 5-5 2 2-5z" /></>,
-  check: <path d="M5 12.5l4.5 4.5L19 7.5" />,
-  candado: <><rect x="5" y="10.5" width="14" height="10" rx="2" /><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" /></>,
-  tarjeta: <><rect x="3" y="5.5" width="18" height="13" rx="2" /><path d="M3 10h18M7 15h3" /></>,
-  billete: <><rect x="3" y="6.5" width="18" height="11" rx="2" /><circle cx="12" cy="12" r="2.5" /><path d="M6.5 9.5v5M17.5 9.5v5" /></>,
-  sello: <><circle cx="12" cy="10" r="6" /><path d="M9.5 10l1.8 1.8 3.4-3.6M8.5 15.2 7 21l5-2.5 5 2.5-1.5-5.8" /></>,
-  plato: <><circle cx="12" cy="12.5" r="7.5" /><circle cx="12" cy="12.5" r="4" /><path d="M3 4v5M5 4v5M4 9v11M20.5 4c-1.5 1-2 3-2 5h2v11" /></>,
-};
 function DobleCheckAzul() {
   return <svg viewBox="0 0 18 11" width="16" height="11" aria-hidden="true" style={{ display: "inline-block", verticalAlign: "-1px" }}><path d="M1 6l3 3L11 2M7 9l1 .8L15.5 2" fill="none" stroke="#53bdeb" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>;
-}
-function LineIc({ n, className = "li-ic" }: { n: string; className?: string }) {
-  return <span className={className} aria-hidden="true"><svg viewBox="0 0 24 24">{LI_PATHS[n]}</svg></span>;
 }
 const ETAPAS_OFERTA = [
   { cuando: "Semana 2-4", que: "Menos cansancio", ic: "rayo" },
   { cuando: "Semana 6-8", que: "Menos hinchazón", ic: "gota" },
   { cuando: "Mes 3", que: "Cambio firme", ic: "hoja" },
 ];
-type FormDraft = {
-  nombre?: string;
-  telefono?: string;
-  direccion?: string;
-  referencia?: string;
-  departamento?: string;
-  ciudad?: string;
-  cantidad?: string;
-  ts?: number;
-};
 
 // Fisher-Yates shuffle determinístico por seed
 function shuffleWithSeed<T>(array: readonly T[], seed: number): T[] {
@@ -323,37 +236,7 @@ declare global {
   }
 }
 
-const PLANES = {
-  "1": {
-    dias: "45 DÍAS",
-    frascos: 1,
-    label: "1 Frasco",
-    precio: 89900,
-    original: 89900,
-    perDia: 2000,
-    tag: null as null | { texto: string; gold?: boolean },
-  },
-  "2": {
-    dias: "90 DÍAS · TRATAMIENTO COMPLETO",
-    frascos: 2,
-    label: "2 Frascos",
-    precio: 129900,
-    original: 179800,
-    perDia: 1443,
-    tag: null as null | { texto: string; gold?: boolean },
-  },
-  "3": {
-    dias: "135 DÍAS · 4,5 MESES",
-    frascos: 3,
-    label: "3 Frascos",
-    precio: 169900,
-    original: 269700,
-    perDia: 1259,
-    tag: null as null | { texto: string; gold?: boolean },
-  },
-} as const;
 
-type Cantidad = keyof typeof PLANES;
 
 const TESTI_CORTOS = [
   {
@@ -570,19 +453,7 @@ function UgcTrack() {
   );
 }
 
-// 11-dic · descuento por pagar en línea en el carrito (números redondos, decisión de Andrés)
-const DESC_LINEA: Record<string, number> = { "1": 5000, "2": 10000, "3": 10000 };
 
-// 11-dic · fecha estimada de llegada (4 a 7 días) para el carrito
-function rangoLlegada() {
-  const f = (d: number) => {
-    const x = new Date(); x.setDate(x.getDate() + d);
-    const dia = x.toLocaleDateString("es-CO", { weekday: "short" }).replace(".", "");
-    return { txt: `${dia} ${x.getDate()}`, mes: x.toLocaleDateString("es-CO", { month: "short" }).replace(".", "") };
-  };
-  const a = f(4), b = f(7);
-  return a.mes === b.mes ? `entre el ${a.txt} y el ${b.txt} de ${b.mes}` : `entre el ${a.txt} de ${a.mes} y el ${b.txt} de ${b.mes}`;
-}
 
 export default function Page() {
   useCapturarTrackingOnMount();
@@ -593,6 +464,8 @@ export default function Page() {
   const [error, setError] = useState<string | null>(null);
   const [heroIdx, setHeroIdx] = useState(0);
   const [modalOpen, setModalOpen] = useState(false);
+  const router = useRouter();
+  useEffect(() => { router.prefetch("/v8/checkout"); }, [router]);
   const [pagoLinea, setPagoLinea] = useState(false);
   const [pagoUrl, setPagoUrl] = useState<string | null>(null);
   const [ingActivo, setIngActivo] = useState<Ingrediente | null>(null);
@@ -725,35 +598,9 @@ export default function Page() {
     };
   }, [modalOpen, nombre, telefono, direccion, referencia, depto, ciudad, cantidad]);
 
+  // 11-dic-2026: el pedido ya no abre ventana emergente; va al checkout en página propia con la oferta elegida.
   function openModal() {
-    setOk(false);
-    setError(null);
-    setModalOpen(true);
-    // Meta Pixel: usuario inició proceso de compra (abrió modal)
-    const value = PLANES[cantidad].precio;
-    window.fbq?.("track", "InitiateCheckout", {
-      value,
-      currency: "COP",
-      content_ids: [`mi-tiroides-${cantidad}-frascos`],
-      content_type: "product",
-      num_items: PLANES[cantidad].frascos,
-    });
-    window.gtag?.("event", "begin_checkout", { value, currency: "COP" });
-    // TikTok Pixel: inicio de checkout
-    window.ttq?.track("InitiateCheckout", {
-      value,
-      currency: "COP",
-      content_id: `mi-tiroides-${cantidad}-frascos`,
-      content_type: "product",
-      content_name: PLANES[cantidad].label,
-      quantity: PLANES[cantidad].frascos,
-    });
-    // Track apertura de form
-    fetch("/api/track", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ tipo: "open_form" }),
-    }).catch(() => {});
+    router.push(`/v8/checkout?c=${cantidad}`);
   }
   function closeModal() {
     setModalOpen(false);
@@ -1688,340 +1535,6 @@ export default function Page() {
       )}
       <div className="v6b-spacer" />
 
-      {/* MODAL DE COMPRA */}
-      {modalOpen && (
-        <div className="modal-overlay" onClick={closeModal} role="dialog" aria-modal="true">
-          <div className="modal" onClick={(e) => e.stopPropagation()}>
-            <button className="modal-close" onClick={closeModal} aria-label="Cerrar">×</button>
-
-            <div className="modal-head ck-head">
-              <div className="modal-logo">
-                <strong>MI TIROIDES</strong>
-                <span>Su pedido</span>
-              </div>
-              {!ok && (
-                <div className="ck-rating">
-                  <span className="ck-avs" aria-hidden="true">
-                    {["rosa", "gladys", "lina", "carmenza"].map((n) => (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img key={n} src={`/v8/historias/av-${n}.webp`} alt="" />
-                    ))}
-                  </span>
-                  <span className="ck-stars" aria-label="4,8 de 5 estrellas">★★★★★</span>
-                  <span className="ck-rating-t"><b>4,8</b> · {DESPACHOS.pedidos} pedidos</span>
-                </div>
-              )}
-            </div>
-
-            {ok && pedidoConfirmado ? (
-              <div className="modal-success" style={{ textAlign: "center", padding: "8px 0" }}>
-                <div className="ck-ok"><LineIc n="check" /></div>
-                <h3 style={{ margin: "0 0 8px", color: "#1f3d2b" }}>
-                  ¡Pedido recibido!
-                </h3>
-                {pagoUrl ? (
-                  <div className="ck-pagar-ya">
-                    <p>Lo estamos llevando al <b>pago seguro de Wompi</b> (Nequi, PSE, Bancolombia o tarjeta).</p>
-                    <a className="btn btn-block ck-cta" href={pagoUrl}>
-                      Pagar ${pedidoConfirmado.total.toLocaleString("es-CO")} ahora
-                      <span>Ya tiene su descuento de ${DESC_LINEA[cantidad].toLocaleString("es-CO")}</span>
-                    </a>
-                    <small>El link también le llega a su WhatsApp.</small>
-                  </div>
-                ) : (
-                  <p style={{ color: "var(--gris)", margin: "0 0 14px", lineHeight: 1.5 }}>
-                    Le escribimos por WhatsApp en las próximas horas para confirmar la dirección y la fecha de entrega.
-                  </p>
-                )}
-                <div
-                  style={{
-                    background: "rgba(31, 61, 43, 0.06)",
-                    borderRadius: 10,
-                    padding: "12px 14px",
-                    margin: "0 0 16px",
-                    fontSize: 14,
-                    lineHeight: 1.6,
-                    color: "#1f3d2b",
-                    textAlign: "left",
-                  }}
-                >
-                  <div>
-                    <strong>Número de pedido:</strong>{" "}
-                    <code style={{ fontFamily: "monospace" }}>{pedidoConfirmado.id}</code>
-                  </div>
-                  <div>
-                    <strong>Total del pedido:</strong>{" "}
-                    ${pedidoConfirmado.total.toLocaleString("es-CO")} COP
-                  </div>
-                </div>
-                <p style={{ fontSize: 13, color: "var(--gris)", margin: "0 0 14px" }}>
-                  ¿Quiere adelantar la confirmación? Escríbanos por WhatsApp con su número de pedido.
-                </p>
-                <a
-                  className="btn btn-block"
-                  href={`https://wa.me/573237451763?text=${encodeURIComponent(
-                    `¡Hola! Soy ${nombre || 'una clienta nueva'} y acabo de hacer mi pedido en MI TIROIDES.\n\n` +
-                    `- ${cantidad} frasco${cantidad !== '1' ? 's' : ''}\n` +
-                    `- $${pedidoConfirmado.total.toLocaleString('es-CO')}\n` +
-                    (ciudad ? `- ${ciudad}\n` : '') +
-                    (direccion ? `- ${direccion}\n` : '') +
-                    `\nQuiero confirmar mi pedido.`,
-                  )}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{ textDecoration: "none", marginBottom: 10 }}
-                >
-                  Confirmar por WhatsApp (opcional)
-                </a>
-                <button className="btn btn-ghost btn-block" onClick={closeModal}>
-                  Listo, cerrar
-                </button>
-              </div>
-            ) : (
-              <>
-                {/* 11-dic · carrito alineado con la página: filas, regalo según plan, usted, íconos de línea */}
-                <div className="ck-planes" role="radiogroup" aria-label="Su tratamiento">
-                  {(Object.keys(PLANES) as Cantidad[]).map((k) => {
-                    const p = PLANES[k];
-                    const sel = cantidad === k;
-                    return (
-                      <button type="button" key={k} role="radio" aria-checked={sel} className={`ck-plan${sel ? " on" : ""}`} onClick={() => setCantidad(k)}>
-                        {k === "2" && <span className="of3-tag">La más elegida</span>}
-                        {k === "3" && <span className="of3-tag gold">Mejor precio</span>}
-                        <span className="of3-radio" aria-hidden="true" />
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={`/img/bundle-${k}.webp`} alt="" />
-                        <span className="ck-plan-txt">
-                          <b>{p.frascos} {p.frascos === 1 ? "frasco" : "frascos"}</b>
-                          <small>{p.frascos === 1 ? "45" : p.frascos === 2 ? "90" : "135"} días · ${OFERTA_INFO[k].dia}/día</small>
-                        </span>
-                        <span className="ck-plan-precio">
-                          <strong>${p.precio.toLocaleString("es-CO")}</strong>
-                          {p.original > p.precio && <s>${p.original.toLocaleString("es-CO")}</s>}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {/* REGALO según el plan (igual que la página) */}
-                <div className={`ck-regalo${OFERTA_INFO[cantidad].programa ? "" : " uno"}`}>
-                  {OFERTA_INFO[cantidad].programa ? (
-                    <>
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src="/v8/programa/plan-nevera.webp" alt="" />
-                      <div>
-                        <span className="ck-regalo-k">Incluido · Programa 90 días Contigo</span>
-                        <ul>
-                          <li><LineIc n="plato" /> Su menú para desinflamarse, hecho para usted</li>
-                          <li><LineIc n="tel" /> Camila la llama en las semanas 2, 6 y 12</li>
-                          <li><LineIc n="chat" /> Acompañamiento por WhatsApp los 90 días</li>
-                        </ul>
-                      </div>
-                    </>
-                  ) : (
-                    <div>
-                      <span className="ck-regalo-k">Incluido</span>
-                      <ul><li><LineIc n="chat" /> Acompañamiento por WhatsApp los 45 días</li></ul>
-                    </div>
-                  )}
-                </div>
-
-                {/* DATOS */}
-                <div className="modal-section-title ck-tit">¿A dónde se lo enviamos?</div>
-                <form className="modal-form ck-form" onSubmit={onSubmit} noValidate>
-                  {/* honeypot anti-bot — oculto a humanos; los bots lo llenan y quedan marcados */}
-                  <input type="text" name="empresa" defaultValue="" tabIndex={-1} autoComplete="off" aria-hidden="true"
-                    style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0, pointerEvents: "none" }} />
-                  <label>
-                    <span className="modal-label">WhatsApp <em>*</em></span>
-                    <div className="modal-input-icon">
-                      <LineIc n="tel" />
-                      <input name="telefono" required placeholder="311 389 2990" inputMode="tel" autoComplete="tel-national"
-                        value={telefono} onChange={(e) => setTelefono(formatearTelefono(e.target.value))} />
-                    </div>
-                    <small>Aquí le llega la guía de su pedido y su acompañamiento</small>
-                  </label>
-
-                  <label>
-                    <span className="modal-label">Nombre completo <em>*</em></span>
-                    <div className="modal-input-icon">
-                      <LineIc n="persona" />
-                      <input name="nombre" required placeholder="Laura Pérez" autoComplete="name"
-                        value={nombre} onChange={(e) => setNombre(e.target.value)} />
-                    </div>
-                  </label>
-
-                  <label>
-                    <span className="modal-label">Departamento <em>*</em></span>
-                    <div className="modal-input-icon">
-                      <LineIc n="mapa" />
-                      <select required value={depto}
-                        onChange={(e) => { setDepto(e.target.value); setCiudad(""); setCiudadInput(""); }}>
-                        <option value="">Seleccione su departamento</option>
-                        {NOMBRES_DEPARTAMENTOS.map((d) => (<option key={d} value={d}>{d}</option>))}
-                      </select>
-                    </div>
-                  </label>
-
-                  <label style={{ position: "relative" }}>
-                    <span className="modal-label">Ciudad o municipio <em>*</em></span>
-                    <div className="modal-input-icon">
-                      <LineIc n="ciudad" />
-                      <input type="text" required placeholder={depto ? "Escriba su ciudad…" : "Primero elija el departamento"}
-                        disabled={!depto} autoComplete="address-level2" value={ciudadInput}
-                        onChange={(e) => { setCiudadInput(e.target.value); setCiudad(e.target.value); setCiudadFocus(true); }}
-                        onFocus={() => setCiudadFocus(true)}
-                        onBlur={() => setTimeout(() => setCiudadFocus(false), 150)} />
-                    </div>
-                    {depto && ciudadFocus && (() => {
-                      const opciones = DEPARTAMENTOS[depto] || [];
-                      const q = ciudadInput.trim().toLowerCase();
-                      const filtradas = q ? opciones.filter((c) => c.toLowerCase().includes(q)) : opciones;
-                      if (filtradas.length === 0) return null;
-                      return (
-                        <div className="ck-sugerencias">
-                          {filtradas.slice(0, 12).map((c) => (
-                            <button key={c} type="button"
-                              onMouseDown={(e) => { e.preventDefault(); setCiudad(c); setCiudadInput(c); setCiudadFocus(false); }}>
-                              {c}
-                            </button>
-                          ))}
-                        </div>
-                      );
-                    })()}
-                  </label>
-
-                  <label>
-                    <span className="modal-label">Dirección completa <em>*</em></span>
-                    <div className="modal-input-icon">
-                      <LineIc n="pin" />
-                      <input name="direccion" required placeholder="Calle 122 #87-29 Apto 1302" autoComplete="street-address"
-                        value={direccion} onChange={(e) => setDireccion(e.target.value)} />
-                    </div>
-                  </label>
-
-                  <label>
-                    <span className="modal-label">Barrio y punto de referencia <em>*</em></span>
-                    <div className="modal-input-icon">
-                      <LineIc n="brujula" />
-                      <input name="referencia" required placeholder="Ej: Barrio Cedritos, frente al ARA"
-                        value={referencia} onChange={(e) => setReferencia(e.target.value)} />
-                    </div>
-                    <small>Así el mensajero la encuentra a la primera</small>
-                  </label>
-
-                  {/* ORDER BUMP: 1 frasco más por $40.000 */}
-                  {cantidad !== "3" && (
-                    <label className="ck-bump">
-                      <input type="checkbox" checked={false} onChange={(e) => { if (e.target.checked) setCantidad(cantidad === "1" ? "2" : "3"); }} />
-                      <span>
-                        <strong>Agregue 1 frasco más por solo $40.000</strong>
-                        <small>{cantidad === "1"
-                          ? "Pasa a 90 días y recibe el Programa 90 días Contigo: su menú y las llamadas de Camila."
-                          : "Pasa a 135 días: el tratamiento completo + 45 días más. Le sale a $1.259 al día."}</small>
-                      </span>
-                    </label>
-                  )}
-
-                  {/* MÉTODO DE PAGO (11-dic): pagar en línea con descuento o pagar al recibir */}
-                  <div className="ck-pago" role="radiogroup" aria-label="Método de pago">
-                    <div className="ck-pago-tit">¿Cómo prefiere pagar?</div>
-                    <button type="button" role="radio" aria-checked={pagoLinea} className={`ck-pago-op${pagoLinea ? " on" : ""}`} onClick={() => setPagoLinea(true)}>
-                      <span className="of3-radio" aria-hidden="true" />
-                      <span className="ck-pago-txt">
-                        <b>Pagar en línea</b>
-                        <small>Nequi · PSE · Bancolombia · Tarjeta</small>
-                      </span>
-                      <span className="ck-pago-desc">Ahorre ${DESC_LINEA[cantidad].toLocaleString("es-CO")}</span>
-                    </button>
-                    <button type="button" role="radio" aria-checked={!pagoLinea} className={`ck-pago-op${!pagoLinea ? " on" : ""}`} onClick={() => setPagoLinea(false)}>
-                      <span className="of3-radio" aria-hidden="true" />
-                      <span className="ck-pago-txt">
-                        <b>Pagar al recibir</b>
-                        <small>En efectivo, cuando le llegue</small>
-                      </span>
-                    </button>
-                    {pagoLinea && (
-                      <p className="ck-pago-nota"><LineIc n="candado" /> Al confirmar la llevamos al pago seguro de Wompi (Bancolombia). No le pedimos datos por chat.</p>
-                    )}
-                  </div>
-
-                  {/* RESUMEN */}
-                  <div className="modal-summary ck-summary">
-                    <div className="modal-summary-row">
-                      <span>{plan.frascos} {plan.frascos === 1 ? "frasco" : "frascos"} · {plan.frascos === 1 ? "45" : plan.frascos === 2 ? "90" : "135"} días</span>
-                      <span>{plan.original > plan.precio ? <s>${plan.original.toLocaleString("es-CO")}</s> : `$${plan.precio.toLocaleString("es-CO")}`}</span>
-                    </div>
-                    {plan.original > plan.precio && (
-                      <div className="modal-summary-row ck-ahorro">
-                        <span>Su ahorro</span>
-                        <span>−${(plan.original - plan.precio).toLocaleString("es-CO")}</span>
-                      </div>
-                    )}
-                    {pagoLinea && (
-                      <div className="modal-summary-row ck-ahorro">
-                        <span>Pago en línea</span>
-                        <span>−${DESC_LINEA[cantidad].toLocaleString("es-CO")}</span>
-                      </div>
-                    )}
-                    <div className="modal-summary-row">
-                      <span>Envío</span>
-                      <span className="ck-gratis">Gratis</span>
-                    </div>
-                    <div className="modal-summary-divider" />
-                    <div className="modal-summary-row total">
-                      <span>Total</span>
-                      <strong>${(plan.precio - (pagoLinea ? DESC_LINEA[cantidad] : 0)).toLocaleString("es-CO")}</strong>
-                    </div>
-                    <p className="ck-llega"><LineIc n="camion" /> Le llega {rangoLlegada()}</p>
-                  </div>
-
-                  <figure className="ck-testi">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src="/v8/historias/av-gladys.webp" alt="" />
-                    <figcaption>
-                      <span className="ck-stars sm" aria-hidden="true">★★★★★</span>
-                      <q>Amanecía con la cara y los párpados hinchados. Hoy me miro y me veo descansada.</q>
-                      <small>Gladys, 51 · Medellín · <span className="ck-verif"><LineIc n="check" /> Compra verificada</span></small>
-                    </figcaption>
-                  </figure>
-
-                  <label className="ck-compromiso">
-                    <input type="checkbox" defaultChecked />
-                    <span>Estaré pendiente para recibirlo en los próximos 4 a 7 días.</span>
-                  </label>
-
-                  {error && <div className="ck-error">{error}</div>}
-
-                  <button className="btn btn-block modal-confirm ck-cta" type="submit" disabled={enviando || !formValido}
-                    title={!formValido ? "Complete todos los campos para continuar" : undefined}>
-                    {enviando ? "Enviando…" : (
-                      <>
-                        {pagoLinea
-                          ? <>Ir a pagar · ${(plan.precio - DESC_LINEA[cantidad]).toLocaleString("es-CO")}<span>Pago seguro · envío gratis</span></>
-                          : <>Confirmar pedido · ${plan.precio.toLocaleString("es-CO")}<span>Envío gratis · le escribimos por WhatsApp</span></>}
-                      </>
-                    )}
-                  </button>
-                  <p className="ck-garantia"><LineIc n="escudo" /> <span><b>Pruébelo 90 días.</b> Si no nota el cambio, le devolvemos el valor del último frasco sin abrir.</span></p>
-                  <div className="ck-sellos">
-                    <span><LineIc n="candado" /><b>Compra segura</b>Datos protegidos</span>
-                    <span><LineIc n="sello" /><b>Registro INVIMA</b>Hecho en Colombia</span>
-                    <span><LineIc n="camion" /><b>Envío gratis</b>4 a 7 días</span>
-                  </div>
-                  <div className="ck-medios" aria-label="Medios de pago">
-                    <span>Nequi</span><span>PSE</span><span>Bancolombia</span><span>Visa</span><span>Mastercard</span><span>Efectivo</span>
-                  </div>
-                  <a className="ck-ayuda" href="https://wa.me/573237451763?text=Hola%2C%20tengo%20una%20duda%20con%20mi%20pedido%20de%20MI%20TIROIDES" target="_blank" rel="noopener noreferrer">
-                    <LineIc n="chat" /> ¿Dudas? Escríbanos por WhatsApp
-                  </a>
-                </form>
-              </>
-            )}
-          </div>
-        </div>
-      )}
     </div>
   );
 }
