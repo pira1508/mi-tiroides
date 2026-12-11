@@ -78,6 +78,12 @@ const LI_PATHS: Record<string, ReactNode> = {
   escudo: <><path d="M12 3l7 3v5.5c0 4.3-3 7.6-7 9.5-4-1.9-7-5.2-7-9.5V6z" /><path d="M8.8 12.2l2.2 2.2 4.2-4.4" /></>,
   camion: <><path d="M3 7h11v9H3z" /><path d="M14 10h4l3 3v3h-7" /><circle cx="7" cy="17.5" r="1.8" /><circle cx="17.5" cy="17.5" r="1.8" /></>,
   grafica: <><path d="M4 20h16" /><path d="M7 16v-4M12 16V8M17 16v-7" /></>,
+  persona: <><circle cx="12" cy="8" r="3.8" /><path d="M4.5 20.5c.8-4 3.8-6.2 7.5-6.2s6.7 2.2 7.5 6.2" /></>,
+  pin: <><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z" /><circle cx="12" cy="10" r="2.4" /></>,
+  mapa: <><path d="M3.5 6.5l5.5-2 6 2 5.5-2v13l-5.5 2-6-2-5.5 2z" /><path d="M9 4.5v13M15 6.5v13" /></>,
+  ciudad: <><path d="M4 20.5V9l5-3v14.5M9 20.5V4h7v16.5M16 10h4v10.5M3 20.5h18" /><path d="M11.5 8h2M11.5 11.5h2M11.5 15h2" /></>,
+  brujula: <><circle cx="12" cy="12" r="8.5" /><path d="M15.5 8.5l-2 5-5 2 2-5z" /></>,
+  check: <path d="M5 12.5l4.5 4.5L19 7.5" />,
   plato: <><circle cx="12" cy="12.5" r="7.5" /><circle cx="12" cy="12.5" r="4" /><path d="M3 4v5M5 4v5M4 9v11M20.5 4c-1.5 1-2 3-2 5h2v11" /></>,
 };
 function DobleCheckAzul() {
@@ -558,6 +564,17 @@ function UgcTrack() {
       <div className="vs-count">{String(idx + 1).padStart(2, "0")} / {String(UGC_CLIPS.length).padStart(2, "0")}</div>
     </div>
   );
+}
+
+// 11-dic · fecha estimada de llegada (4 a 7 días) para el carrito
+function rangoLlegada() {
+  const f = (d: number) => {
+    const x = new Date(); x.setDate(x.getDate() + d);
+    const dia = x.toLocaleDateString("es-CO", { weekday: "short" }).replace(".", "");
+    return { txt: `${dia} ${x.getDate()}`, mes: x.toLocaleDateString("es-CO", { month: "short" }).replace(".", "") };
+  };
+  const a = f(4), b = f(7);
+  return a.mes === b.mes ? `entre el ${a.txt} y el ${b.txt} de ${b.mes}` : `entre el ${a.txt} de ${a.mes} y el ${b.txt} de ${b.mes}`;
 }
 
 export default function Page() {
@@ -1653,36 +1670,16 @@ export default function Page() {
           <div className="modal" onClick={(e) => e.stopPropagation()}>
             <button className="modal-close" onClick={closeModal} aria-label="Cerrar">×</button>
 
-            <div className="modal-head">
+            <div className="modal-head ck-head">
               <div className="modal-logo">
                 <strong>MI TIROIDES</strong>
-                <span>Avanzado · Hecho en Colombia</span>
-              </div>
-              <div className="modal-pill">{DESPACHOS.pedidos} pedidos despachados</div>
-              <div className="modal-trustline">
-                <span>🚚 Envío gratis</span>
-                <span>🇨🇴 Hecho en Colombia</span>
-              </div>
-              {/* Gancho urgencia dentro del modal — el momento más crítico */}
-              <div
-                style={{
-                  background: "rgba(31, 61, 43, .07)",
-                  borderRadius: 8,
-                  padding: "10px 12px",
-                  marginTop: 12,
-                  fontSize: 13,
-                  textAlign: "center",
-                  color: "#1f3d2b",
-                  lineHeight: 1.5,
-                }}
-              >
-                🛡️ Garantía de 90 días: si a los 3 meses no notas el cambio, te devolvemos el valor del último frasco sin abrir. Y va con su pastilla, no la reemplaza.<br />Regalo: guía digital «Mis primeros 30 días con Mi Tiroides» · llega a tu WhatsApp cuando recibes tu pedido.
+                <span>Su pedido</span>
               </div>
             </div>
 
             {ok && pedidoConfirmado ? (
               <div className="modal-success" style={{ textAlign: "center", padding: "8px 0" }}>
-                <div style={{ fontSize: 56, marginBottom: 6 }}>✅</div>
+                <div className="ck-ok"><LineIc n="check" /></div>
                 <h3 style={{ margin: "0 0 8px", color: "#1f3d2b" }}>
                   ¡Pedido recibido!
                 </h3>
@@ -1735,200 +1732,111 @@ export default function Page() {
               </div>
             ) : (
               <>
-                {/* PLANES — cards horizontales */}
-                <div className="modal-planes">
+                {/* 11-dic · carrito alineado con la página: filas, regalo según plan, usted, íconos de línea */}
+                <div className="ck-planes" role="radiogroup" aria-label="Su tratamiento">
                   {(Object.keys(PLANES) as Cantidad[]).map((k) => {
                     const p = PLANES[k];
                     const sel = cantidad === k;
                     return (
-                      <button
-                        type="button"
-                        key={k}
-                        className={`modal-plan ${sel ? "selected" : ""}`}
-                        onClick={() => setCantidad(k)}
-                      >
-                        {p.tag && (
-                          <div className={`modal-plan-tag ${p.tag.gold ? "gold" : ""}`}>
-                            {p.tag.texto}
-                          </div>
-                        )}
-                        <div className="modal-plan-img">
-                          <Image
-                            src={`/img/bundle-${p.frascos}.webp`}
-                            alt={p.label}
-                            width={300}
-                            height={300}
-                          />
-                        </div>
-                        <div className="modal-plan-title">
-                          {p.label} <small>({p.frascos === 1 ? "45" : p.frascos === 2 ? "90" : "135"} días)</small>
-                        </div>
-                        {p.original > p.precio && (
-                          <div className="modal-plan-tach">${p.original.toLocaleString("es-CO")}</div>
-                        )}
-                        <div className="modal-plan-precio">${p.precio.toLocaleString("es-CO")}</div>
-                        <div className="modal-plan-perdia">≈ ${Math.round(p.perDia).toLocaleString("es-CO")} al día</div>
+                      <button type="button" key={k} role="radio" aria-checked={sel} className={`ck-plan${sel ? " on" : ""}`} onClick={() => setCantidad(k)}>
+                        {k === "2" && <span className="of3-tag">La más elegida</span>}
+                        {k === "3" && <span className="of3-tag gold">Mejor precio</span>}
+                        <span className="of3-radio" aria-hidden="true" />
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={`/img/bundle-${k}.webp`} alt="" />
+                        <span className="ck-plan-txt">
+                          <b>{p.frascos} {p.frascos === 1 ? "frasco" : "frascos"}</b>
+                          <small>{p.frascos === 1 ? "45" : p.frascos === 2 ? "90" : "135"} días · ${OFERTA_INFO[k].dia}/día</small>
+                        </span>
+                        <span className="ck-plan-precio">
+                          <strong>${p.precio.toLocaleString("es-CO")}</strong>
+                          {p.original > p.precio && <s>${p.original.toLocaleString("es-CO")}</s>}
+                        </span>
                       </button>
                     );
                   })}
                 </div>
-                {cantidad === "1" && (
-                  <label className="upsell-2f">
-                    <input type="checkbox" checked={false} onChange={(e) => { if (e.target.checked) setCantidad("2"); }} />
-                    <span>
-                      <strong>Agrega el 2.º frasco por solo $40.000</strong>
-                      <small>Pasas de 45 a 90 días. Te sale a $1.443 al día en vez de $1.998.</small>
-                    </span>
-                  </label>
-                )}
 
-                {/* MÉTODO DE ENVÍO */}
-                <div className="modal-section-title">Método de envío</div>
-                <div className="modal-shipping">
-                  <span className="modal-radio active" />
-                  <strong>Envío gratis</strong>
-                  <span style={{ marginLeft: "auto", color: "var(--gris)" }}>Gratis</span>
+                {/* REGALO según el plan (igual que la página) */}
+                <div className={`ck-regalo${OFERTA_INFO[cantidad].programa ? "" : " uno"}`}>
+                  {OFERTA_INFO[cantidad].programa ? (
+                    <>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src="/v8/programa/plan-nevera.webp" alt="" />
+                      <div>
+                        <span className="ck-regalo-k">Incluido · Programa 90 días Contigo</span>
+                        <ul>
+                          <li><LineIc n="plato" /> Su menú para desinflamarse, hecho para usted</li>
+                          <li><LineIc n="tel" /> Camila la llama en las semanas 2, 6 y 12</li>
+                          <li><LineIc n="chat" /> Acompañamiento por WhatsApp los 90 días</li>
+                        </ul>
+                      </div>
+                    </>
+                  ) : (
+                    <div>
+                      <span className="ck-regalo-k">Incluido</span>
+                      <ul><li><LineIc n="chat" /> Acompañamiento por WhatsApp los 45 días</li></ul>
+                    </div>
+                  )}
                 </div>
 
                 {/* DATOS */}
-                <div className="modal-section-title green">Ingresa tu dirección de envío</div>
-                <form className="modal-form" onSubmit={onSubmit} noValidate>
+                <div className="modal-section-title ck-tit">¿A dónde se lo enviamos?</div>
+                <form className="modal-form ck-form" onSubmit={onSubmit} noValidate>
                   {/* honeypot anti-bot — oculto a humanos; los bots lo llenan y quedan marcados */}
                   <input type="text" name="empresa" defaultValue="" tabIndex={-1} autoComplete="off" aria-hidden="true"
                     style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0, pointerEvents: "none" }} />
                   <label>
                     <span className="modal-label">WhatsApp <em>*</em></span>
                     <div className="modal-input-icon">
-                      <span>📞</span>
-                      <input
-                        name="telefono"
-                        required
-                        placeholder="311 389 2990"
-                        inputMode="tel"
-                        autoComplete="tel-national"
-                        value={telefono}
-                        onChange={(e) => setTelefono(formatearTelefono(e.target.value))}
-                      />
+                      <LineIc n="tel" />
+                      <input name="telefono" required placeholder="311 389 2990" inputMode="tel" autoComplete="tel-national"
+                        value={telefono} onChange={(e) => setTelefono(formatearTelefono(e.target.value))} />
                     </div>
-                    <small>A este WhatsApp enviaremos tu guía de rastreo</small>
+                    <small>Aquí le llega la guía de su pedido y su acompañamiento</small>
                   </label>
 
                   <label>
                     <span className="modal-label">Nombre completo <em>*</em></span>
                     <div className="modal-input-icon">
-                      <span>👤</span>
-                      <input
-                        name="nombre"
-                        required
-                        placeholder="Laura Pérez"
-                        autoComplete="name"
-                        value={nombre}
-                        onChange={(e) => setNombre(e.target.value)}
-                      />
-                    </div>
-                  </label>
-
-                  <label>
-                    <span className="modal-label">Dirección completa <em>*</em></span>
-                    <div className="modal-input-icon">
-                      <span>📍</span>
-                      <input
-                        name="direccion"
-                        required
-                        placeholder="Calle 122 #87-29 Apto 1302"
-                        autoComplete="street-address"
-                        value={direccion}
-                        onChange={(e) => setDireccion(e.target.value)}
-                      />
+                      <LineIc n="persona" />
+                      <input name="nombre" required placeholder="Laura Pérez" autoComplete="name"
+                        value={nombre} onChange={(e) => setNombre(e.target.value)} />
                     </div>
                   </label>
 
                   <label>
                     <span className="modal-label">Departamento <em>*</em></span>
                     <div className="modal-input-icon">
-                      <span>🇨🇴</span>
-                      <select
-                        required
-                        value={depto}
-                        onChange={(e) => {
-                          setDepto(e.target.value);
-                          setCiudad("");
-                          setCiudadInput("");
-                        }}
-                      >
-                        <option value="">Selecciona tu departamento</option>
-                        {NOMBRES_DEPARTAMENTOS.map((d) => (
-                          <option key={d} value={d}>{d}</option>
-                        ))}
+                      <LineIc n="mapa" />
+                      <select required value={depto}
+                        onChange={(e) => { setDepto(e.target.value); setCiudad(""); setCiudadInput(""); }}>
+                        <option value="">Seleccione su departamento</option>
+                        {NOMBRES_DEPARTAMENTOS.map((d) => (<option key={d} value={d}>{d}</option>))}
                       </select>
                     </div>
                   </label>
 
                   <label style={{ position: "relative" }}>
-                    <span className="modal-label">Ciudad <em>*</em></span>
+                    <span className="modal-label">Ciudad o municipio <em>*</em></span>
                     <div className="modal-input-icon">
-                      <span>🏙️</span>
-                      <input
-                        type="text"
-                        required
-                        placeholder={depto ? "Escribe tu ciudad…" : "Primero elige un departamento"}
-                        disabled={!depto}
-                        autoComplete="address-level2"
-                        value={ciudadInput}
-                        onChange={(e) => {
-                          setCiudadInput(e.target.value);
-                          setCiudad(e.target.value);
-                          setCiudadFocus(true);
-                        }}
+                      <LineIc n="ciudad" />
+                      <input type="text" required placeholder={depto ? "Escriba su ciudad…" : "Primero elija el departamento"}
+                        disabled={!depto} autoComplete="address-level2" value={ciudadInput}
+                        onChange={(e) => { setCiudadInput(e.target.value); setCiudad(e.target.value); setCiudadFocus(true); }}
                         onFocus={() => setCiudadFocus(true)}
-                        onBlur={() => setTimeout(() => setCiudadFocus(false), 150)}
-                      />
+                        onBlur={() => setTimeout(() => setCiudadFocus(false), 150)} />
                     </div>
                     {depto && ciudadFocus && (() => {
                       const opciones = DEPARTAMENTOS[depto] || [];
                       const q = ciudadInput.trim().toLowerCase();
-                      const filtradas = q
-                        ? opciones.filter((c) => c.toLowerCase().includes(q))
-                        : opciones;
+                      const filtradas = q ? opciones.filter((c) => c.toLowerCase().includes(q)) : opciones;
                       if (filtradas.length === 0) return null;
                       return (
-                        <div
-                          style={{
-                            position: "absolute",
-                            top: "100%",
-                            left: 0,
-                            right: 0,
-                            background: "#fff",
-                            border: "1px solid #ddd",
-                            borderRadius: 8,
-                            maxHeight: 200,
-                            overflowY: "auto",
-                            zIndex: 10,
-                            boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
-                          }}
-                        >
+                        <div className="ck-sugerencias">
                           {filtradas.slice(0, 12).map((c) => (
-                            <button
-                              key={c}
-                              type="button"
-                              onMouseDown={(e) => {
-                                e.preventDefault();
-                                setCiudad(c);
-                                setCiudadInput(c);
-                                setCiudadFocus(false);
-                              }}
-                              style={{
-                                display: "block",
-                                width: "100%",
-                                textAlign: "left",
-                                padding: "10px 14px",
-                                background: "transparent",
-                                border: "none",
-                                cursor: "pointer",
-                                fontSize: 15,
-                                borderBottom: "1px solid #f1f1f1",
-                              }}
-                            >
+                            <button key={c} type="button"
+                              onMouseDown={(e) => { e.preventDefault(); setCiudad(c); setCiudadInput(c); setCiudadFocus(false); }}>
                               {c}
                             </button>
                           ))}
@@ -1938,167 +1846,78 @@ export default function Page() {
                   </label>
 
                   <label>
-                    <span className="modal-label">Barrio y punto de referencia <em>*</em></span>
+                    <span className="modal-label">Dirección completa <em>*</em></span>
                     <div className="modal-input-icon">
-                      <span>🧭</span>
-                      <input
-                        name="referencia"
-                        required
-                        placeholder="Ej: Barrio Cedritos, frente al ARA"
-                        value={referencia}
-                        onChange={(e) => setReferencia(e.target.value)}
-                      />
+                      <LineIc n="pin" />
+                      <input name="direccion" required placeholder="Calle 122 #87-29 Apto 1302" autoComplete="street-address"
+                        value={direccion} onChange={(e) => setDireccion(e.target.value)} />
                     </div>
                   </label>
 
-                  {/* BLOQUE ASISTENTE INCLUIDO */}
-                  <div
-                    style={{
-                      background: "linear-gradient(135deg, #FAF9F6 0%, #F1EFEA 100%)",
-                      border: "1px solid #c9a14a",
-                      borderRadius: 12,
-                      padding: "14px 14px 12px",
-                      margin: "8px 0 4px",
-                      position: "relative",
-                    }}
-                  >
-                    <div
-                      style={{
-                        position: "absolute",
-                        top: -10,
-                        right: 12,
-                        background: "#1f3d2b",
-                        color: "#fff",
-                        fontSize: 10,
-                        fontWeight: 700,
-                        letterSpacing: ".5px",
-                        padding: "3px 8px",
-                        borderRadius: 4,
-                      }}
-                    >
-                      INCLUIDO GRATIS
+                  <label>
+                    <span className="modal-label">Barrio y punto de referencia <em>*</em></span>
+                    <div className="modal-input-icon">
+                      <LineIc n="brujula" />
+                      <input name="referencia" required placeholder="Ej: Barrio Cedritos, frente al ARA"
+                        value={referencia} onChange={(e) => setReferencia(e.target.value)} />
                     </div>
-                    <div style={{ display: "flex", gap: 10, alignItems: "flex-start" }}>
-                      <div style={{ fontSize: 28, lineHeight: 1, marginTop: 2 }}>🌿</div>
-                      <div style={{ flex: 1 }}>
-                        <div style={{ fontSize: 14, fontWeight: 700, color: "#1f3d2b", marginBottom: 2 }}>
-                          Asistente personal de bienestar
-                        </div>
-                        <div style={{ fontSize: 12, color: "#5a5a5a", lineHeight: 1.45 }}>
-                          Te acompaña durante todo tu tratamiento por WhatsApp:
-                        </div>
-                        <ul
-                          style={{
-                            margin: "6px 0 0",
-                            paddingLeft: 18,
-                            fontSize: 12,
-                            color: "#1f3d2b",
-                            lineHeight: 1.6,
-                          }}
-                        >
-                          <li>Alimentos ideales para tu tiroides</li>
-                          <li>Hábitos clave cada semana</li>
-                          <li>Seguimiento de tu progreso</li>
-                          <li>Resuelve dudas cuando quieras</li>
-                          <li>
-                            <strong>Precios especiales</strong> al renovar tu tratamiento
-                          </li>
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
+                    <small>Así el mensajero la encuentra a la primera</small>
+                  </label>
+
+                  {/* ORDER BUMP: 1 frasco más por $40.000 */}
+                  {cantidad !== "3" && (
+                    <label className="ck-bump">
+                      <input type="checkbox" checked={false} onChange={(e) => { if (e.target.checked) setCantidad(cantidad === "1" ? "2" : "3"); }} />
+                      <span>
+                        <strong>Agregue 1 frasco más por solo $40.000</strong>
+                        <small>{cantidad === "1"
+                          ? "Pasa a 90 días y recibe el Programa 90 días Contigo: su menú y las llamadas de Camila."
+                          : "Pasa a 135 días: el tratamiento completo + 45 días más. Le sale a $1.259 al día."}</small>
+                      </span>
+                    </label>
+                  )}
 
                   {/* RESUMEN */}
-                  <div className="modal-summary">
+                  <div className="modal-summary ck-summary">
                     <div className="modal-summary-row">
-                      <span>Subtotal</span>
-                      <span>${plan.precio.toLocaleString("es-CO")}</span>
+                      <span>{plan.frascos} {plan.frascos === 1 ? "frasco" : "frascos"} · {plan.frascos === 1 ? "45" : plan.frascos === 2 ? "90" : "135"} días</span>
+                      <span>{plan.original > plan.precio ? <s>${plan.original.toLocaleString("es-CO")}</s> : `$${plan.precio.toLocaleString("es-CO")}`}</span>
                     </div>
+                    {plan.original > plan.precio && (
+                      <div className="modal-summary-row ck-ahorro">
+                        <span>Su ahorro</span>
+                        <span>−${(plan.original - plan.precio).toLocaleString("es-CO")}</span>
+                      </div>
+                    )}
                     <div className="modal-summary-row">
                       <span>Envío</span>
-                      <span>Gratis</span>
+                      <span className="ck-gratis">Gratis</span>
                     </div>
                     <div className="modal-summary-divider" />
                     <div className="modal-summary-row total">
                       <span>Total</span>
                       <strong>${plan.precio.toLocaleString("es-CO")}</strong>
                     </div>
+                    <p className="ck-llega"><LineIc n="camion" /> Le llega {rangoLlegada()}</p>
                   </div>
 
-                  {/* Fix #7 — frase tranquila encima del botón */}
-                  <div
-                    style={{
-                      background: "rgba(31, 61, 43, 0.06)",
-                      borderRadius: 8,
-                      padding: "10px 12px",
-                      fontSize: 13,
-                      textAlign: "center",
-                      color: "#1f3d2b",
-                      lineHeight: 1.5,
-                      margin: "4px 0 8px",
-                    }}
-                  >
-                    📦 Confirmas tu pedido hoy. Te escribimos por WhatsApp para coordinar la entrega en tu ciudad.
-                  </div>
+                  <label className="ck-compromiso">
+                    <input type="checkbox" defaultChecked />
+                    <span>Estaré pendiente para recibirlo en los próximos 4 a 7 días.</span>
+                  </label>
 
-                  {error && (
-                    <div
-                      style={{
-                        background: "#fdecea",
-                        border: "1px solid #f5b7b1",
-                        color: "#a93226",
-                        padding: "10px 12px",
-                        borderRadius: 8,
-                        fontSize: 14,
-                        textAlign: "center",
-                      }}
-                    >
-                      {error}
-                    </div>
-                  )}
+                  {error && <div className="ck-error">{error}</div>}
 
-                  <button
-                    className="btn btn-block modal-confirm"
-                    type="submit"
-                    disabled={enviando || !formValido}
-                    title={!formValido ? "Completa todos los campos para continuar" : undefined}
-                  >
+                  <button className="btn btn-block modal-confirm ck-cta" type="submit" disabled={enviando || !formValido}
+                    title={!formValido ? "Complete todos los campos para continuar" : undefined}>
                     {enviando ? "Enviando…" : (
                       <>
-                        PEDIR AHORA
-                        <br />
-                        <span style={{ fontSize: 13, opacity: .9, fontWeight: 500 }}>
-                          ${plan.precio.toLocaleString("es-CO")} · Envío gratis
-                        </span>
+                        Confirmar pedido · ${plan.precio.toLocaleString("es-CO")}
+                        <span>Envío gratis · le escribimos por WhatsApp</span>
                       </>
                     )}
                   </button>
-
-                  {/* Fix #8 — trust badges debajo del botón */}
-                  <div
-                    style={{
-                      display: "grid",
-                      gridTemplateColumns: "1fr 1fr 1fr",
-                      gap: 8,
-                      marginTop: 12,
-                      fontSize: 11,
-                      color: "var(--gris)",
-                      textAlign: "center",
-                    }}
-                  >
-                    <div>
-                      <div style={{ fontSize: 20 }}>💵</div>
-                      Envío gratis
-                    </div>
-                    <div>
-                      <div style={{ fontSize: 20 }}>🚚</div>
-                      Llega en 4 a 7 días
-                    </div>
-                    <div>
-                      <div style={{ fontSize: 20 }}>🇨🇴</div>
-                      Hecho en Colombia
-                    </div>
-                  </div>
+                  <p className="ck-garantia"><LineIc n="escudo" /> <span><b>Pruébelo 90 días.</b> Si no nota el cambio, le devolvemos el valor del último frasco sin abrir.</span></p>
                 </form>
               </>
             )}
