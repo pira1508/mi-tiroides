@@ -2,6 +2,20 @@
 export const MENSAJES_REALES = [
   // 11-dic-2026: respuestas al seguimiento de Camila (clientas con pedido pagado; erratas mínimas corregidas, audio de Amanda transcrito).
   {
+    "nombre": "Doris",
+    "hora": "2:24 p. m.",
+    "fecha": "2026-12-11",
+    "conv4": "1470",
+    "texto": "Buenas tardes. Sí señora, ya está mejorando todo: el pelo menos se me cae y las uñas se fortalecieron más."
+  },
+  {
+    "nombre": "Gladys",
+    "hora": "2:09 p. m.",
+    "fecha": "2026-12-11",
+    "conv4": "6371",
+    "texto": "Las uñas están creciendo, lo que antes no me crecían."
+  },
+  {
     "nombre": "Amanda",
     "hora": "2:43 p. m.",
     "fecha": "2026-12-11",
