@@ -1145,3 +1145,4 @@ body:has(.v6b-plus-root) { background: var(--pearl); }
 .v6b-plus-root .pg-phone { zoom: .72; max-width: 340px; }
 .v6b-plus-root .pg-av-foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .v6b-plus-root .pg-phone { zoom: .58; }
+.wa2-av-img { width: 100%; height: 100%; object-fit: cover; display: block; }

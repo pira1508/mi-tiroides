@@ -23,6 +23,9 @@ const DobleCheck = () => (
   <svg viewBox="0 0 18 11" width="16" height="11" aria-hidden="true" className="wa-chk"><path d="M1 6l3 3L11 2M7 9l1 0.8L15.5 2" fill="none" stroke="#53bdeb" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
 );
 
+// 11-dic · fotos de perfil variadas e inventadas (no son las de las clientas): cara, familia, mascota, religiosa o sin foto.
+const PERFILES: (string | null)[] = ["cara1", null, "fam1", "perro", "cara2", "rel1", null, "flor", "cara3", "fam2", null, "gato", "cara4", "rel2", null, "fam3", "cara5", null];
+
 export function MensajesSlider() {
   return (
     <section className="sx-sec sx-green" id="mensajes" aria-label="Mensajes de clientas">
@@ -30,12 +33,15 @@ export function MensajesSlider() {
         <div className="wa-kick"><span className="wa-live" aria-hidden="true" />Lo están contando</div>
       </div>
       <div className="wa-track">
-        {MENSAJES_REALES.map((m) => (
+        {MENSAJES_REALES.map((m, i) => (
           <figure key={m.conv4 + m.hora} className="wa-phone wa2">
             <div className="wa2-status"><span>{m.hora.replace(/\s*(a|p)\. m\./, "")}</span><span className="wa2-sys"><i /><i /><i /><b /></span></div>
             <div className="wa2-bar">
               <span className="wa2-back"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg></span>
-              <span className="wa2-av" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4.2" /><path d="M3.5 21c1.2-4.4 4.6-6.6 8.5-6.6s7.3 2.2 8.5 6.6" /></svg></span>
+              <span className="wa2-av" aria-hidden="true">{PERFILES[i % PERFILES.length] ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img className="wa2-av-img" src={`/v8/perfiles/${PERFILES[i % PERFILES.length]}.webp`} alt="" loading="lazy" />
+              ) : (<svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4.2" /><path d="M3.5 21c1.2-4.4 4.6-6.6 8.5-6.6s7.3 2.2 8.5 6.6" /></svg>)}</span>
               <div className="wa2-who"><b>{m.nombre}</b><small>en línea</small></div>
               <span className="wa2-ics">
                 <Svg d={<><rect x="2.5" y="6.5" width="13" height="11" rx="2.5" fill="none" stroke="currentColor" strokeWidth="1.7" /><path d="M15.5 10.5 21 7.5v9l-5.5-3" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" /></>} />
