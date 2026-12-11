@@ -1242,3 +1242,7 @@ body:has(.v6b-plus-root) { background: var(--pearl); }
 .v6b-plus-root .ck-bump small, .v6b-plus-root .ck-bump strong { text-align: left; }
 .v6b-plus-root .ck-form label > small { text-align: left; }
 .v6b-plus-root .ck-cta { font-size: 16.5px; padding-left: 14px; padding-right: 14px; }
+/* 11-dic · botón volver arriba al final */
+.v6b-plus-root .vtop-wrap { display: flex; justify-content: center; padding: 22px 16px 10px; }
+.v6b-plus-root .vtop { display: inline-flex; align-items: center; gap: 8px; font-family: inherit; font-size: 14px; font-weight: 700; color: #1f3d2b; background: #fff; border: 1.5px solid #1f3d2b; border-radius: 999px; padding: 11px 22px; cursor: pointer; }
+.v6b-plus-root .vtop svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
