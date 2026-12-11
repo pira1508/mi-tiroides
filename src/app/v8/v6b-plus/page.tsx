@@ -973,8 +973,6 @@ export default function Page() {
               Pedir mis {PLANES[cantidad].frascos} {PLANES[cantidad].frascos === 1 ? "frasco" : "frascos"} · ${PLANES[cantidad].precio.toLocaleString("es-CO")}
               <span>Envío gratis · llega en 4 a 7 días</span>
             </button>
-            <p className="of3-garantia"><LineIc n="escudo" className="li-ic li-sm" /><span><b>Pruébelo 90 días.</b> Si no nota el cambio, le devolvemos el valor del último frasco sin abrir.</span></p>
-            <p className="vp-precio-historia"><b>Antes este frasco costaba $129.900.</b> Negociamos con nuestros aliados para dejarlo en $89.900, para que más mujeres puedan hacer el tratamiento completo.</p>
     </>
   );
 
