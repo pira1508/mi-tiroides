@@ -1287,3 +1287,7 @@ body:has(.v6b-plus-root) { background: var(--pearl); }
 .v6b-plus-root .ck-pagar-ya small { color: #5b6b62; }
 .v6b-plus-root .ck-rating { flex-wrap: nowrap; gap: 6px; } .v6b-plus-root .ck-rating-t { white-space: nowrap; }
 .v6b-plus-root .ck-form .ck-pago-txt small, .v6b-plus-root .ck-form .ck-testi small, .v6b-plus-root .ck-form .ck-testi q { text-align: left; display: block; }
+/* 11-dic · botón flotante «Elegir mi tratamiento»: se oculta mientras la oferta está en pantalla */
+.v6b-plus-root .v6b-sticky { transition: transform .25s ease, opacity .25s ease; }
+.v6b-plus-root.oferta-visible .v6b-sticky { transform: translateY(110%); opacity: 0; pointer-events: none; }
+.v6b-plus-root .cta-float { transition: transform .25s ease, opacity .25s ease; } .v6b-plus-root.oferta-visible .cta-float { transform: translateY(140%); opacity: 0; pointer-events: none; }

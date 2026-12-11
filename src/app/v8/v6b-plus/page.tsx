@@ -598,6 +598,26 @@ export default function Page() {
     };
   }, [modalOpen, nombre, telefono, direccion, referencia, depto, ciudad, cantidad]);
 
+  // 11-dic-2026: el botón flotante lleva a la oferta (debajo del carrusel); desde ahí va al checkout.
+  function irAOferta() {
+    const el = document.querySelector<HTMLElement>(".of3");
+    if (!el) return openModal();
+    const y = el.getBoundingClientRect().top + window.scrollY - 76;
+    window.scrollTo({ top: y, behavior: "smooth" });
+  }
+  // Mientras la oferta está en pantalla, el botón flotante se oculta (no compite con «Pedir mis N frascos»).
+  const [ofertaVisible, setOfertaVisible] = useState(false);
+  useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") return;
+    const vistos = new Set<Element>();
+    const io = new IntersectionObserver((es) => {
+      es.forEach((e) => { if (e.isIntersecting) vistos.add(e.target); else vistos.delete(e.target); });
+      setOfertaVisible(vistos.size > 0);
+    }, { threshold: 0.15 });
+    document.querySelectorAll(".of3, .of3-cta").forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+
   // 11-dic-2026: el pedido ya no abre ventana emergente; va al checkout en página propia con la oferta elegida.
   function openModal() {
     router.push(`/v8/checkout?c=${cantidad}`);
@@ -858,7 +878,7 @@ export default function Page() {
   );
 
   return (
-    <div className="v6b-plus-root">
+    <div className={`v6b-plus-root${ofertaVisible ? " oferta-visible" : ""}`}>
       {/* MARQUEE */}
       <div className="marquee">
         <div className="marquee-track">
@@ -877,7 +897,7 @@ export default function Page() {
             <a href="#testimonios">Testimonios</a>
             <a href="#faq">Preguntas</a>
           </div>
-          <button className="nav-cta" onClick={openModal}>Pedir ahora</button>
+          <button className="nav-cta" onClick={irAOferta}>Elegir tratamiento</button>
         </div>
       </nav>
 
@@ -1477,8 +1497,8 @@ export default function Page() {
       </footer>
 
       {/* CTA flotante en mobile */}
-      <button className="cta-float" onClick={openModal}>
-        Pedir ahora
+      <button className="cta-float" onClick={irAOferta}>
+        Elegir mi tratamiento
       </button>
 
       {/* MODAL INGREDIENTE */}
@@ -1527,10 +1547,10 @@ export default function Page() {
       {!modalOpen && (
         <div className="v6b-sticky">
           <div className="v6b-sticky-info">
-            <strong>{PLANES[cantidad].label} · {PLANES[cantidad].original > PLANES[cantidad].precio && <s className="vp-sticky-antes">${PLANES[cantidad].original.toLocaleString("es-CO")}</s>} ${PLANES[cantidad].precio.toLocaleString("es-CO")}</strong>
+            <strong>Desde $1.259 al día</strong>
             Envío gratis
           </div>
-          <button className="btn" onClick={openModal}>Pedir ahora</button>
+          <button className="btn" onClick={irAOferta}>Elegir mi tratamiento</button>
         </div>
       )}
       <div className="v6b-spacer" />
