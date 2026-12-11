@@ -14,7 +14,9 @@ import {
 } from "../comun";
 import { HISTORIAS } from "../v6b-plus/secciones";
 
-const VARIANT = "v8";
+// 11-dic-2026: el checkout sirve a v8, v9, v10 y v11; la página de origen llega en ?l= (atribución + volver).
+const LANDINGS_CHECKOUT = ["v8", "v9", "v10", "v11"];
+let VARIANT = "v8";
 
 // 11-dic · testimonios en carrusel horizontal (como las historias de la página), avanza solo cada 4 s
 function TestiTrack() {
@@ -80,7 +82,10 @@ export default function Checkout() {
 
   // Oferta elegida en la página + borrador guardado + píxel de inicio de checkout
   useEffect(() => {
-    const c = new URLSearchParams(window.location.search).get("c");
+    const sp = new URLSearchParams(window.location.search);
+    const l = sp.get("l");
+    if (l && LANDINGS_CHECKOUT.includes(l)) VARIANT = l;
+    const c = sp.get("c");
     const cant: Cantidad = c === "1" || c === "2" || c === "3" ? c : "2";
     setCantidad(cant);
     try {
@@ -151,7 +156,7 @@ export default function Checkout() {
 
   function volver() {
     if (document.referrer && new URL(document.referrer).origin === window.location.origin) window.history.back();
-    else window.location.href = "/v8";
+    else window.location.href = `/${VARIANT}`;
   }
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
