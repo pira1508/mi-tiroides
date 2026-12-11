@@ -12,8 +12,45 @@ import {
   sanitizarTelefonoCO, esCelularCOValido, formatearTelefono, AUTOSAVE_KEY, DESPACHOS, OFERTA_INFO,
   LineIc, PLANES, DESC_LINEA, rangoLlegada, type Cantidad, type FormDraft,
 } from "../comun";
+import { HISTORIAS } from "../v6b-plus/secciones";
 
 const VARIANT = "v8";
+
+// 11-dic · testimonios en carrusel horizontal (como las historias de la página), avanza solo cada 4 s
+function TestiTrack() {
+  const ref = useRef<HTMLDivElement>(null);
+  const pausa = useRef(false);
+  useEffect(() => {
+    const t = setInterval(() => {
+      const el = ref.current;
+      if (!el || pausa.current) return;
+      const card = el.querySelector<HTMLElement>(".ckt-card");
+      const paso = card ? card.offsetWidth + 10 : el.clientWidth;
+      const fin = el.scrollLeft + el.clientWidth >= el.scrollWidth - 4;
+      el.scrollTo({ left: fin ? 0 : el.scrollLeft + paso, behavior: "smooth" });
+    }, 4000);
+    return () => clearInterval(t);
+  }, []);
+  return (
+    <div className="ckt" aria-label="Lo que dicen nuestras clientas">
+      <div className="ckt-track" ref={ref}
+        onTouchStart={() => { pausa.current = true; }} onTouchEnd={() => { setTimeout(() => { pausa.current = false; }, 6000); }}
+        onMouseEnter={() => { pausa.current = true; }} onMouseLeave={() => { pausa.current = false; }}>
+        {HISTORIAS.map((h) => (
+          <figure key={h.id} className="ckt-card">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={h.avatar} alt="" loading="lazy" />
+            <figcaption>
+              <span className="ck-stars sm" aria-hidden="true">★★★★★</span>
+              <q>{h.cita}</q>
+              <small>{h.nombre} · <span className="ck-verif"><LineIc n="check" /> Compra verificada</span></small>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  );
+}
 const DIAS: Record<Cantidad, string> = { "1": "45", "2": "90", "3": "135" };
 const WA = "573237451763";
 
@@ -399,15 +436,7 @@ export default function Checkout() {
 
                 <div className="ckp-res-inline">{resumen}</div>
 
-                <figure className="ck-testi">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/v8/historias/av-gladys.webp" alt="" />
-                  <figcaption>
-                    <span className="ck-stars sm" aria-hidden="true">★★★★★</span>
-                    <q>Amanecía con la cara y los párpados hinchados. Hoy me miro y me veo descansada.</q>
-                    <small>Gladys, 51 · Medellín · <span className="ck-verif"><LineIc n="check" /> Compra verificada</span></small>
-                  </figcaption>
-                </figure>
+                <TestiTrack />
 
                 <label className="ck-compromiso">
                   <input type="checkbox" defaultChecked />

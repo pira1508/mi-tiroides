@@ -83,3 +83,14 @@
 .v6b-plus-root.ckp .modal-input-icon input, .v6b-plus-root.ckp .modal-input-icon select { min-width: 0; width: 100%; }
 @media (max-width: 480px) { .ckp-2col { grid-template-columns: 1fr; gap: 12px; } }
 .ckp-total span { white-space: nowrap; display: inline; } .ckp-cuentas > div > span:last-child { text-align: right; }
+/* testimonios en carrusel */
+.ckt { margin: 4px -16px 0; }
+.ckt-track { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 2px 16px 6px; scrollbar-width: none; }
+.ckt-track::-webkit-scrollbar { display: none; }
+.ckt-card { flex: 0 0 82%; max-width: 340px; scroll-snap-align: start; display: flex; gap: 10px; align-items: flex-start; margin: 0; padding: 12px; background: #fff; border: 1px solid #e6e1d4; border-radius: 12px; text-align: left; }
+.ckt-card img { flex: none; width: 42px; height: 42px; border-radius: 50%; object-fit: cover; }
+.ckt-card figcaption { display: grid; gap: 3px; }
+.v6b-plus-root.ckp .ckt-card q { display: block; font-size: 13px; line-height: 1.4; color: #1f3d2b; quotes: "«" "»"; text-align: left; }
+.v6b-plus-root.ckp .ckt-card small { display: block; font-size: 11.5px; color: #5b6b62; text-align: left; }
+@media (min-width: 900px) { .ckt { margin: 4px 0 0; } .ckt-track { padding: 2px 0 6px; } .ckt-card { flex-basis: 70%; } }
+.v6b-plus-root.ckp .ckp-cuentas > div { display: flex; justify-content: space-between; align-items: baseline; } .v6b-plus-root.ckp .ckp-cuentas > div > span { display: inline; white-space: nowrap; } .v6b-plus-root.ckp .ckp-total small { display: inline; }
