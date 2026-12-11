@@ -9,7 +9,7 @@ import "./checkout.css";
 import { DEPARTAMENTOS, NOMBRES_DEPARTAMENTOS } from "../../colombia";
 import { leerTracking, useCapturarTrackingOnMount } from "../../_use-tracking";
 import {
-  sanitizarTelefonoCO, esCelularCOValido, formatearTelefono, AUTOSAVE_KEY, DESPACHOS, OFERTA_INFO,
+  sanitizarTelefonoCO, esCelularCOValido, formatearTelefono, AUTOSAVE_KEY, OFERTA_INFO,
   LineIc, PLANES, DESC_LINEA, rangoLlegada, type Cantidad, type FormDraft,
 } from "../comun";
 import { HISTORIAS } from "../v6b-plus/secciones";
@@ -299,6 +299,7 @@ export default function Checkout() {
         <b>${(ok ? ok.total : total).toLocaleString("es-CO")}</b>
       </button>
       <div className={`ckp-res-movil${verResumen ? " abierto" : ""}`}>{resumen}</div>
+      {!ok && <div className="ckp-promo"><LineIc n="tarjeta" /> Pague en línea y ahorre <b>${DESC_LINEA[cantidad].toLocaleString("es-CO")}</b> · Envío gratis</div>}
 
       <div className="ckp-grid">
         <main className="ckp-main">
@@ -330,27 +331,11 @@ export default function Checkout() {
             </div>
           ) : (
             <>
-              <ol className="ckp-pasos" aria-label="Pasos">
-                <li className="on"><i>1</i> Datos de envío</li>
-                <li><i>2</i> Pago</li>
-                <li><i>3</i> Confirmación</li>
-              </ol>
-              <div className="ck-rating">
-                <span className="ck-avs" aria-hidden="true">
-                  {["rosa", "gladys", "lina", "carmenza"].map((n) => (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img key={n} src={`/v8/historias/av-${n}.webp`} alt="" />
-                  ))}
-                </span>
-                <span className="ck-stars" aria-label="4,8 de 5 estrellas">★★★★★</span>
-                <span className="ck-rating-t"><b>4,8</b> · {DESPACHOS.pedidos} pedidos</span>
-              </div>
-
               <form className="modal-form ck-form" onSubmit={onSubmit} noValidate>
                 <input type="text" name="empresa" defaultValue="" tabIndex={-1} autoComplete="off" aria-hidden="true"
                   style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0, pointerEvents: "none" }} />
 
-                <h2 className="ckp-h">¿A dónde se lo enviamos?</h2>
+                <h2 className="ckp-h">Entrega</h2>
                 <label>
                   <span className="modal-label">WhatsApp <em>*</em></span>
                   <div className="modal-input-icon">
@@ -418,48 +403,45 @@ export default function Checkout() {
                 </label>
 
 
-                <h2 className="ckp-h">¿Cómo prefiere pagar?</h2>
-                <div className="ck-pago" role="radiogroup" aria-label="Método de pago">
-                  <button type="button" role="radio" aria-checked={pagoLinea} className={`ck-pago-op${pagoLinea ? " on" : ""}`} onClick={() => setPagoLinea(true)}>
-                    <span className="of3-radio" aria-hidden="true" />
-                    <span className="ck-pago-txt"><b>Pagar en línea</b><small>Nequi · PSE · Bancolombia · Tarjeta</small></span>
-                    <span className="ck-pago-desc">Ahorre ${DESC_LINEA[cantidad].toLocaleString("es-CO")}</span>
-                  </button>
-                  <button type="button" role="radio" aria-checked={!pagoLinea} className={`ck-pago-op${!pagoLinea ? " on" : ""}`} onClick={() => setPagoLinea(false)}>
-                    <span className="of3-radio" aria-hidden="true" />
-                    <span className="ck-pago-txt"><b>Pagar al recibir</b><small>En efectivo, cuando le llegue</small></span>
-                  </button>
-                  {pagoLinea && (
-                    <p className="ck-pago-nota"><LineIc n="candado" /> Al confirmar la llevamos al pago seguro de Wompi (Bancolombia). No le pedimos datos por chat.</p>
-                  )}
+                <h2 className="ckp-h">Pago</h2>
+                <p className="ckp-sub"><LineIc n="candado" /> Todas las transacciones son seguras.</p>
+                <div className="ckp-pagos" role="radiogroup" aria-label="Método de pago">
+                  <div className={`ckp-po${pagoLinea ? " on" : ""}`}>
+                    <button type="button" role="radio" aria-checked={pagoLinea} className="ckp-po-h" onClick={() => setPagoLinea(true)}>
+                      <span className="of3-radio" aria-hidden="true" />
+                      <span className="ckp-po-t">Pago en línea <em>Ahorre ${DESC_LINEA[cantidad].toLocaleString("es-CO")}</em></span>
+                      <span className="ckp-po-logos" aria-hidden="true"><i>Nequi</i><i>PSE</i><i>VISA</i></span>
+                    </button>
+                    {pagoLinea && (
+                      <div className="ckp-po-b">
+                        Al confirmar la llevamos al pago seguro de <b>Wompi (Bancolombia)</b>: Nequi, PSE, Bancolombia o tarjeta. Paga <b>${total.toLocaleString("es-CO")}</b> en vez de ${plan.precio.toLocaleString("es-CO")}.
+                      </div>
+                    )}
+                  </div>
+                  <div className={`ckp-po${!pagoLinea ? " on" : ""}`}>
+                    <button type="button" role="radio" aria-checked={!pagoLinea} className="ckp-po-h" onClick={() => setPagoLinea(false)}>
+                      <span className="of3-radio" aria-hidden="true" />
+                      <span className="ckp-po-t">Pagar al recibir</span>
+                      <span className="ckp-po-logos" aria-hidden="true"><i>Efectivo</i></span>
+                    </button>
+                    {!pagoLinea && (
+                      <div className="ckp-po-b">Paga <b>${plan.precio.toLocaleString("es-CO")}</b> en efectivo cuando le llegue. Le escribimos por WhatsApp para coordinar.</div>
+                    )}
+                  </div>
                 </div>
-
-                <div className="ckp-res-inline">{resumen}</div>
-
-                <TestiTrack />
-
-                <label className="ck-compromiso">
-                  <input type="checkbox" defaultChecked />
-                  <span>Estaré pendiente para recibirlo en los próximos 4 a 7 días.</span>
-                </label>
 
                 {error && <div className="ck-error">{error}</div>}
 
                 <button className="btn btn-block modal-confirm ck-cta" type="submit" disabled={enviando || !formValido}
                   title={!formValido ? "Complete todos los campos para continuar" : undefined}>
                   {enviando ? "Enviando…" : pagoLinea
-                    ? <>Ir a pagar · ${total.toLocaleString("es-CO")}<span>Pago seguro · envío gratis</span></>
-                    : <>Confirmar pedido · ${plan.precio.toLocaleString("es-CO")}<span>Envío gratis · le escribimos por WhatsApp</span></>}
+                    ? <>Pagar ahora · ${total.toLocaleString("es-CO")}</>
+                    : <>Confirmar pedido · ${plan.precio.toLocaleString("es-CO")}</>}
                 </button>
-                <p className="ck-garantia"><LineIc n="escudo" /> <span><b>Pruébelo 90 días.</b> Si no nota el cambio, le devolvemos el valor del último frasco sin abrir.</span></p>
-                <div className="ck-sellos">
-                  <span><LineIc n="candado" /><b>Compra segura</b>Datos protegidos</span>
-                  <span><LineIc n="sello" /><b>Registro INVIMA</b>Hecho en Colombia</span>
-                  <span><LineIc n="camion" /><b>Envío gratis</b>4 a 7 días</span>
-                </div>
-                <div className="ck-medios" aria-label="Medios de pago">
-                  <span>Nequi</span><span>PSE</span><span>Bancolombia</span><span>Visa</span><span>Mastercard</span><span>Efectivo</span>
-                </div>
+                <p className="ck-garantia"><LineIc n="escudo" /> <span><b>Pruébelo 90 días.</b> Si no nota el cambio, le devolvemos el valor del último frasco sin abrir. Envío gratis, llega en 4 a 7 días.</span></p>
+
+                <TestiTrack />
+
                 <a className="ck-ayuda" href={`https://wa.me/${WA}?text=${encodeURIComponent("Hola, tengo una duda con mi pedido de MI TIROIDES")}`} target="_blank" rel="noopener noreferrer">
                   <LineIc n="chat" /> ¿Dudas? Escríbanos por WhatsApp
                 </a>

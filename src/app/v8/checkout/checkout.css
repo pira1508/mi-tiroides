@@ -94,3 +94,44 @@
 .v6b-plus-root.ckp .ckt-card small { display: block; font-size: 11.5px; color: #5b6b62; text-align: left; }
 @media (min-width: 900px) { .ckt { margin: 4px 0 0; } .ckt-track { padding: 2px 0 6px; } .ckt-card { flex-basis: 70%; } }
 .v6b-plus-root.ckp .ckp-cuentas > div { display: flex; justify-content: space-between; align-items: baseline; } .v6b-plus-root.ckp .ckp-cuentas > div > span { display: inline; white-space: nowrap; } .v6b-plus-root.ckp .ckp-total small { display: inline; }
+
+/* ===== 11-dic v2 · blanco y limpio como Shopify ===== */
+.v6b-plus-root.ckp { background: #fff; color: #1a1a1a; }
+.ckp-top { border-bottom: 1px solid #e6e6e6; }
+.ckp-toggle { background: #f5f5f5; border-bottom: 1px solid #e6e6e6; }
+.ckp-res-movil { background: #f5f5f5; border-bottom: 1px solid #e6e6e6; }
+.ckp-promo { display: flex; align-items: center; justify-content: center; gap: 7px; padding: 9px 14px; background: #eaf5ee; color: #1f3d2b; font-size: 13px; border-bottom: 1px solid #d5e9dc; }
+.ckp-promo .li-ic { width: 17px; height: 17px; color: var(--emerald); }
+.ckp-h { font-size: 20px; font-weight: 700; color: #1a1a1a; margin: 16px 0 0; }
+.ckp-sub { display: flex; align-items: center; gap: 6px; margin: -4px 0 0; font-size: 13px; color: #707070; }
+.ckp-sub .li-ic { width: 15px; height: 15px; }
+.v6b-plus-root.ckp .modal-label { color: #1a1a1a; font-weight: 600; }
+.v6b-plus-root.ckp .modal-input-icon { background: #fff; border: 1px solid #d6d6d6; border-radius: 8px; }
+.v6b-plus-root.ckp .modal-input-icon:focus-within { border-color: #1f3d2b; box-shadow: 0 0 0 1px #1f3d2b; }
+.v6b-plus-root.ckp .ck-form label > small { color: #707070; }
+
+/* pago estilo Shopify: grupo con borde, la elegida se abre */
+.ckp-pagos { border: 1px solid #d6d6d6; border-radius: 10px; overflow: hidden; }
+.ckp-po + .ckp-po { border-top: 1px solid #d6d6d6; }
+.ckp-po.on { background: #f3f8f4; }
+.ckp-po.on:first-child { box-shadow: inset 0 0 0 1.5px var(--emerald); border-radius: 10px 10px 0 0; }
+.ckp-po.on:last-child { box-shadow: inset 0 0 0 1.5px var(--emerald); border-radius: 0 0 10px 10px; }
+.ckp-po-h { width: 100%; display: flex; align-items: center; gap: 10px; padding: 15px 14px; background: none; border: 0; cursor: pointer; font-family: inherit; text-align: left; color: #1a1a1a; }
+.ckp-po.on .of3-radio { border-color: var(--emerald); box-shadow: inset 0 0 0 4px #fff; background: var(--emerald); }
+.ckp-po-t { flex: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 15px; font-weight: 600; }
+.ckp-po-t em { font-style: normal; font-size: 11.5px; font-weight: 800; color: #fff; background: #c0392b; border-radius: 999px; padding: 3px 8px; }
+.ckp-po-logos { display: flex; gap: 4px; }
+.ckp-po-logos i { font-style: normal; font-size: 10px; font-weight: 800; color: #333; background: #fff; border: 1px solid #d6d6d6; border-radius: 4px; padding: 3px 5px; }
+.ckp-po-b { padding: 0 14px 15px 44px; font-size: 13.5px; line-height: 1.5; color: #444; text-align: left; }
+.v6b-plus-root.ckp .ck-cta { margin-top: 4px; padding-top: 17px; padding-bottom: 17px; font-size: 17px; border-radius: 10px; }
+.v6b-plus-root.ckp .ck-garantia { color: #555; }
+
+/* resumen: gris claro como Shopify */
+@media (min-width: 900px) {
+  .v6b-plus-root.ckp { background: linear-gradient(90deg, #fff 55%, #f5f5f5 55%); }
+  .ckp-top { background: #fff; }
+  .ckp-promo { display: none; }
+  .ckp-aside { background: transparent; border: 0; border-radius: 0; padding: 8px 0 0 20px; }
+  .ckp-pie { background: #fff; }
+}
+.ckp-res-img { background: #fff; border-color: #e1e1e1; }
