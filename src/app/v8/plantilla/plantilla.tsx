@@ -355,7 +355,7 @@ function UgcTrack({ clips: UGC_CLIPS, inicio }: { clips: { file: string; poster:
   // 11-dic · arranca centrado en el más persuasivo (PAPADA: mejor CPA de la cuenta), con videos a ambos lados.
   useEffect(() => {
     const k = UGC_CLIPS.findIndex((c) => c.file.includes(inicio));
-    if (k > 0) { goTo(k, false); setIdx(k); }
+    if (k >= 0) { goTo(k, false); setIdx(k); }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   // Enfoque: la tarjeta centrada es la activa. Si sale de foco, se pausa y reinicia.

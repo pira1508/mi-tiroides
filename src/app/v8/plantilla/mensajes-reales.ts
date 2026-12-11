@@ -1,5 +1,48 @@
 // Mensajes reales de clientas (CRM, tabla mensajes, from_=user). Texto literal salvo erratas mínimas (cada cambio anotado en el informe de Round 4). Hora = America/Bogota (UTC-5). Solo clientas MT Colombia con pedido entregado/pagado.
 export const MENSAJES_REALES = [
+  // 11-dic-2026: respuestas al seguimiento de Camila (clientas con pedido pagado; erratas mínimas corregidas, audio de Amanda transcrito).
+  {
+    "nombre": "Amanda",
+    "hora": "2:43 p. m.",
+    "fecha": "2026-12-11",
+    "conv4": "0504",
+    "texto": "Las uñas sí han parado un poquito ya de quebrarse tanto, que es que las tenía totalmente destruidas. El cabello se me estaba cayendo a montones y ya me ha parado mucho la caída."
+  },
+  {
+    "nombre": "Mayerlis",
+    "hora": "4:02 p. m.",
+    "fecha": "2026-12-11",
+    "conv4": "0358",
+    "texto": "Mis uñas ya están mejor y el cabello ya no se cae igual."
+  },
+  {
+    "nombre": "Carolina",
+    "hora": "3:53 p. m.",
+    "fecha": "2026-12-08",
+    "conv4": "1522",
+    "texto": "Buenas tardes, se cae poco. Lo que sí he visto es que el cansancio que tenía siempre ha ido disminuyendo."
+  },
+  {
+    "nombre": "Gladys",
+    "hora": "2:11 p. m.",
+    "fecha": "2026-12-11",
+    "conv4": "6371",
+    "texto": "Bien, con más energía, menos cansancio, menos bolsas abajo de los ojos."
+  },
+  {
+    "nombre": "Rosalba",
+    "hora": "12:32 p. m.",
+    "fecha": "2026-12-11",
+    "conv4": "8129",
+    "texto": "Gracias por estar pendiente de cómo me ha caído el medicamento. Me ha gustado porque me siento con más energía."
+  },
+  {
+    "nombre": "Leidy",
+    "hora": "1:06 p. m.",
+    "fecha": "2026-12-11",
+    "conv4": "6369",
+    "texto": "La verdad sí siento menos cansancio."
+  },
   {
     "nombre": "Lina",
     "hora": "1:20 p. m.",
