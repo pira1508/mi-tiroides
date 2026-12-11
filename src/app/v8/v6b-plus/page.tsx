@@ -910,78 +910,70 @@ export default function Page() {
   // 11-dic · el bloque de oferta se usa arriba y en la oferta de abajo (mismo diseño)
   const ofertaUI = (
     <>
-            <div className="v6b-oferta" role="radiogroup" aria-label="Elija su tratamiento">
+            {/* 11-dic · oferta en filas (estilo Resilia/Plenara): fila completa, precio a la derecha, la elegida se abre con lo que incluye */}
+            <div className="of3" role="radiogroup" aria-label="Elija su tratamiento">
+              <div className="of3-kick">Elija su tratamiento</div>
               {(Object.keys(PLANES) as Cantidad[]).map((k) => {
                 const p = PLANES[k];
                 const sel = cantidad === k;
+                const cu = Math.round(p.precio / p.frascos);
                 return (
-                  <button
-                    type="button"
-                    key={k}
-                    className={`v6b-opcion ${sel ? "selected" : ""}`}
-                    onClick={() => setCantidad(k)}
-                    aria-pressed={sel}
-                  >
-                    {k === "1" && <span className="v6b-tag v6b-tag-soft">Para probar</span>}
-                    {k === "2" && <span className="v6b-tag">La más elegida</span>}
-                    {k === "3" && <span className="v6b-tag gold">Mejor precio</span>}
-                    <span className="v6b-op-frascos">{p.frascos} {p.frascos === 1 ? "frasco" : "frascos"}</span>
-                    <span className="v6b-op-dias">{p.frascos === 1 ? "45 días" : p.frascos === 2 ? "90 días" : "135 días"}</span>
-                    {p.original > p.precio && <s className="vp-op-antes">${p.original.toLocaleString("es-CO")}</s>}
-                    <span className="v6b-op-precio">${p.precio.toLocaleString("es-CO")}</span>
-                    {p.original > p.precio && <span className="vp-op-ahorro">Ahorra {Math.round((1 - p.precio / p.original) * 100)} %</span>}
-                    <span className="vp-op-dia">${OFERTA_INFO[k].dia} al día</span>
-                  </button>
+                  <div key={k} className={`of3-row${sel ? " on" : ""}${k === "2" ? " top" : ""}`}>
+                    <button type="button" role="radio" aria-checked={sel} className="of3-main" onClick={() => setCantidad(k)}>
+                      {k === "2" && <span className="of3-tag">La más elegida</span>}
+                      {k === "3" && <span className="of3-tag gold">Mejor precio</span>}
+                      <span className="of3-radio" aria-hidden="true" />
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img className="of3-img" src={`/img/bundle-${k}.webp`} alt="" />
+                      <span className="of3-txt">
+                        <b>{p.frascos} {p.frascos === 1 ? "frasco" : "frascos"}</b>
+                        <small>{p.frascos === 1 ? "45 días" : p.frascos === 2 ? "90 días" : "135 días"}{p.frascos > 1 && <> · ${cu.toLocaleString("es-CO")} c/u</>}</small>
+                        <em>{k === "1" ? "Para probar" : k === "2" ? "Su tratamiento completo" : "Tratamiento + 45 días más"}</em>
+                      </span>
+                      <span className="of3-precio">
+                        <strong>${p.precio.toLocaleString("es-CO")}</strong>
+                        {p.original > p.precio && <s>${p.original.toLocaleString("es-CO")}</s>}
+                        {p.original > p.precio && <span className="of3-ahorro">Ahorra ${(p.original - p.precio).toLocaleString("es-CO")}</span>}
+                      </span>
+                    </button>
+                    {sel && (
+                      <div className="of3-inc">
+                        <span className="of3-inc-k">{OFERTA_INFO[k].programa ? "Además se lleva" : "Incluido"}</span>
+                        {OFERTA_INFO[k].programa ? (
+                          <ul>
+                            <li className="of3-plan">
+                              {/* eslint-disable-next-line @next/next/no-img-element */}
+                              <img src="/v8/programa/mockup-pdf.webp" alt="" />
+                              <span><b>Su menú para desinflamarse, hecho para usted</b>Qué desayunar, almorzar y cenar con lo que ya compra en la plaza. Lo armamos con sus respuestas y le llega a su WhatsApp.</span>
+                            </li>
+                            <li><LineIc n="tel" /><span><b>Camila la llama</b> en las semanas 2, 6 y 12 para ver cómo va</span></li>
+                            <li><LineIc n="chat" /><span><b>WhatsApp los 90 días</b> para cualquier duda</span></li>
+                          </ul>
+                        ) : (
+                          <ul>
+                            <li><LineIc n="chat" /><span><b>Acompañamiento por WhatsApp</b> los 45 días</span></li>
+                          </ul>
+                        )}
+                        {k === "1" && (
+                          <button type="button" className="of3-up" onClick={() => setCantidad("2")}>Por $40.000 más: 90 días completos + plan y llamadas →</button>
+                        )}
+                      </div>
+                    )}
+                  </div>
                 );
               })}
             </div>
 
-            <div className={`vp-oferta-detalle od-${cantidad}`} aria-live="polite">
-              {cantidad === "3" && <div className="vp-od-gancho">Se ahorra $99.800 frente a comprarlos por separado.</div>}
-                            <strong className="vp-od-titulo">{OFERTA_INFO[cantidad].titulo}</strong>
-              <ol className="vp-od-etapas">
-                {ETAPAS_OFERTA.map((e, i) => (
-                  <li key={e.cuando} className={i < OFERTA_INFO[cantidad].etapas ? "on" : "off"}>
-                    <LineIc n={e.ic} className="vp-od-ic li-ic" />
-                    <span className="vp-od-cuando">{e.cuando}</span>
-                    <span className="vp-od-que">{e.que}</span>
-                  </li>
-                ))}
-              </ol>
-              {OFERTA_INFO[cantidad].programa ? (
-                <div className="vp-od-regalo">
-                  <span className="vp-od-regalo-tag">Incluido con el plan de 90 días</span>
-                  <strong>Programa 90 días Contigo</strong>
-                  <div className="vp-od-plan2">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src="/v8/programa/plan-nevera.webp" alt="Plan de alimentación personalizado de 90 días con comida colombiana" />
-                    <div>
-                      <b>Plan de alimentación personalizado</b>
-                      <span>Menú hecho para usted con comida colombiana: fácil, rica y barata.</span>
-                    </div>
-                  </div>
-                  <div className="vp-od-row"><LineIc n="tel" />Camila la llama en las semanas 2, 6 y 12</div>
-                  <div className="vp-od-row"><LineIc n="chat" />La acompañamos por WhatsApp los 90 días</div>
-                </div>
-              ) : (
-                <div className="vp-od-regalo vp-od-regalo-1">
-                  <span className="vp-od-regalo-tag">Incluido</span>
-                  <div className="vp-od-row"><LineIc n="chat" />La acompañamos por WhatsApp los 45 días</div>
-                </div>
-              )}
-              {OFERTA_INFO[cantidad].extra && <p className="vp-od-extra">{OFERTA_INFO[cantidad].extra}</p>}
-              <p className="vp-od-pie"><LineIc n="escudo" className="li-ic li-sm" />Pruébelo 90 días: el riesgo es nuestro<span className="li-sep">·</span><LineIc n="camion" className="li-ic li-sm" />Envío gratis</p>
-              {cantidad === "1" && (
-                <button type="button" className="vp-od-up" onClick={() => setCantidad("2")}>
-                  Por solo $40.000 más: 90 días completos + Programa 90 días Contigo →
-                </button>
-              )}
-            </div>
-
-            <button className="btn btn-block v6b-cta" onClick={openModal}>
-              Pedir ahora
-              <span>{PLANES[cantidad].label} · {PLANES[cantidad].original > PLANES[cantidad].precio && <s className="vp-cta-antes">${PLANES[cantidad].original.toLocaleString("es-CO")}</s>} ${PLANES[cantidad].precio.toLocaleString("es-CO")} · envío gratis</span>
+            {PLANES[cantidad].original > PLANES[cantidad].precio ? (
+              <p className="of3-resumen"><b>Ahorra ${(PLANES[cantidad].original - PLANES[cantidad].precio).toLocaleString("es-CO")}</b> en este pedido · le sale a <b>${OFERTA_INFO[cantidad].dia} al día</b></p>
+            ) : (
+              <p className="of3-resumen">Le sale a <b>${OFERTA_INFO[cantidad].dia} al día</b></p>
+            )}
+            <button className="btn btn-block v6b-cta of3-cta" onClick={openModal}>
+              Pedir mis {PLANES[cantidad].frascos} {PLANES[cantidad].frascos === 1 ? "frasco" : "frascos"} · ${PLANES[cantidad].precio.toLocaleString("es-CO")}
+              <span>Envío gratis · llega en 4 a 7 días</span>
             </button>
+            <p className="of3-garantia"><LineIc n="escudo" className="li-ic li-sm" /><span><b>Pruébelo 90 días.</b> Si no nota el cambio, le devolvemos el valor del último frasco sin abrir.</span></p>
             <p className="vp-precio-historia"><b>Antes este frasco costaba $129.900.</b> Negociamos con nuestros aliados para dejarlo en $89.900, para que más mujeres puedan hacer el tratamiento completo.</p>
     </>
   );
@@ -1354,7 +1346,7 @@ export default function Page() {
               <div className="wa2-in"><p>Hola Marta, soy Camila de MI TIROIDES. Con las respuestas de su encuesta le armé su plan de alimentación:</p><span className="wa2-meta">9:02 a. m.</span></div>
               <div className="wa2-in pg-doc2">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/v8/programa/pdf-preview.webp" alt="" />
+                <img src="/v8/programa/mockup-pdf.webp" alt="" />
                 <div className="pg-doc2-row">
                   <span className="pg-pdf">PDF</span>
                   <span className="pg-doc-t"><b>Plan-90-dias-Marta.pdf</b><small>12 páginas • 2 MB • pdf</small></span>

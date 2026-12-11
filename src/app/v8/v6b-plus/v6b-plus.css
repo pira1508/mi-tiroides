@@ -1150,3 +1150,46 @@ body:has(.v6b-plus-root) { background: var(--pearl); }
 .ing-noticia { display: block; margin: 10px 0 0; padding: 10px 12px; border: 1px solid #e3dfd3; border-left: 3px solid #d9b25c; border-radius: 10px; background: #fff; text-decoration: none; }
 .ing-noticia-k { display: block; font-size: 10.5px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase; color: #8a6a1f; }
 .ing-noticia-t { display: block; font-size: 14px; font-weight: 700; color: #1f3d2b; line-height: 1.35; margin-top: 2px; }
+
+/* ===== 11-dic · oferta en filas (estilo Resilia / Plenara) ===== */
+.v6b-plus-root .of3 { display: grid; gap: 10px; margin: 14px 0 10px; }
+.v6b-plus-root .of3-kick { font-size: 11px; font-weight: 800; letter-spacing: .9px; text-transform: uppercase; color: #8a6a1f; margin-bottom: 2px; text-align: left; }
+.v6b-plus-root .of3-row { position: relative; background: var(--card); border: 1.5px solid var(--hair); border-radius: 14px; transition: border-color .15s, background .15s; }
+.v6b-plus-root .of3-row.on { border-color: var(--emerald); background: #f3f8f4; box-shadow: 0 4px 14px rgba(31,61,43,.10); }
+.v6b-plus-root .of3-main { position: relative; width: 100%; display: flex; align-items: center; gap: 10px; padding: 12px 12px 12px 12px; background: none; border: 0; cursor: pointer; text-align: left; font-family: inherit; color: #1f3d2b; }
+.v6b-plus-root .of3-tag { position: absolute; top: -10px; right: 12px; background: #1f3d2b; color: #fff; font-size: 10px; font-weight: 800; letter-spacing: .4px; text-transform: uppercase; border-radius: 999px; padding: 3px 9px; }
+.v6b-plus-root .of3-tag.gold { background: #d9b25c; color: #1f3d2b; }
+.v6b-plus-root .of3-radio { flex: none; width: 20px; height: 20px; border-radius: 50%; border: 2px solid #c3c9c3; background: #fff; }
+.v6b-plus-root .of3-row.on .of3-radio { border-color: var(--emerald); box-shadow: inset 0 0 0 4px #fff; background: var(--emerald); }
+.v6b-plus-root .of3-img { flex: none; width: 52px; height: 52px; object-fit: contain; }
+.v6b-plus-root .of3-txt { flex: 1; min-width: 0; display: grid; gap: 1px; }
+.v6b-plus-root .of3-txt b { font-size: 16px; line-height: 1.2; }
+.v6b-plus-root .of3-txt small { font-size: 12px; color: #5b6b62; }
+.v6b-plus-root .of3-txt em { font-style: normal; font-size: 11.5px; font-weight: 700; color: #2f6b48; }
+.v6b-plus-root .of3-precio { flex: none; display: grid; justify-items: end; gap: 1px; }
+.v6b-plus-root .of3-precio strong { font-size: 18px; font-weight: 800; color: #1f3d2b; font-variant-numeric: tabular-nums; }
+.v6b-plus-root .of3-precio s { font-size: 11.5px; color: #8a8f8b; }
+.v6b-plus-root .of3-ahorro { font-size: 10.5px; font-weight: 800; color: #fff; background: #c0392b; border-radius: 999px; padding: 2px 7px; margin-top: 2px; white-space: nowrap; }
+.v6b-plus-root .of3-inc { margin: 0 12px 12px; padding-top: 10px; border-top: 1px solid #dfe6df; text-align: left; }
+.v6b-plus-root .of3-inc-k { display: block; font-size: 10.5px; font-weight: 800; letter-spacing: .7px; text-transform: uppercase; color: #8a6a1f; margin-bottom: 6px; }
+.v6b-plus-root .of3-inc ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+.v6b-plus-root .of3-inc li { display: flex; align-items: center; gap: 9px; font-size: 13px; line-height: 1.35; color: #3d4a42; }
+.v6b-plus-root .of3-inc li .li-ic { flex: none; width: 26px; height: 26px; padding: 5px; margin: 0; border-radius: 50%; background: #e2efe6; color: var(--emerald); }
+.v6b-plus-root .of3-inc li b { color: #1f3d2b; }
+.v6b-plus-root .of3-up { margin-top: 10px; width: 100%; text-align: left; font-family: inherit; font-size: 12.5px; font-weight: 700; color: #1f3d2b; background: #fff8e6; border: 1px dashed #d9b25c; border-radius: 10px; padding: 9px 10px; cursor: pointer; }
+.v6b-plus-root .of3-resumen { text-align: center; font-size: 13.5px; color: #3d4a42; margin: 4px 0 8px; }
+.v6b-plus-root .of3-resumen b { color: #1f3d2b; }
+.v6b-plus-root .of3-cta { text-transform: none; }
+.v6b-plus-root .of3-garantia { display: flex; align-items: flex-start; gap: 7px; font-size: 12.5px; line-height: 1.4; color: #4a5750; margin: 10px 2px 0; text-align: left; }
+.v6b-plus-root .of3-garantia .li-sm { margin-top: 2px; }
+.v6b-plus-root .of3-garantia b { color: #1f3d2b; }
+/* 11-dic · íconos de la oferta más grandes y visibles + fila del menú con miniatura del PDF */
+.v6b-plus-root .of3-inc ul li > .li-ic:first-child { width: 36px; height: 36px; padding: 8px; margin: 0; vertical-align: 0; border-radius: 50%; background: var(--emerald); color: #fff; }
+.v6b-plus-root .of3-inc ul li > .li-ic:first-child svg { stroke-width: 2; }
+.v6b-plus-root .of3-inc li { gap: 11px; font-size: 13.5px; }
+.v6b-plus-root .of3-inc li b { display: inline; }
+.v6b-plus-root .of3-inc li.of3-plan { align-items: flex-start; background: #fff; border: 1px solid #dfe6df; border-radius: 12px; padding: 9px; }
+.v6b-plus-root .of3-inc li.of3-plan img { flex: none; width: 58px; height: 74px; object-fit: cover; object-position: top; border-radius: 6px; box-shadow: 0 3px 10px rgba(0,0,0,.14); }
+.v6b-plus-root .of3-inc li.of3-plan b { display: block; font-size: 14px; margin-bottom: 2px; }
+.v6b-plus-root .of3-inc li.of3-plan span { font-size: 12.5px; line-height: 1.4; }
+.v6b-plus-root .of3-inc li.of3-plan img { object-fit: contain; background: #f4f1ea; box-shadow: none; }
