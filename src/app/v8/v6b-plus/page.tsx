@@ -943,11 +943,11 @@ export default function Page() {
                           <ul>
                             <li className="of3-plan">
                               {/* eslint-disable-next-line @next/next/no-img-element */}
-                              <img src="/v8/programa/mockup-pdf.webp" alt="" />
+                              <img src="/v8/programa/plan-nevera.webp" alt="" />
                               <span><b>Su menú para desinflamarse, hecho para usted</b>Qué desayunar, almorzar y cenar con lo que ya compra en la plaza. Lo armamos con sus respuestas y le llega a su WhatsApp.</span>
                             </li>
                             <li><LineIc n="tel" /><span><b>Camila la llama</b> en las semanas 2, 6 y 12 para ver cómo va</span></li>
-                            <li><LineIc n="chat" /><span><b>WhatsApp los 90 días</b> para cualquier duda</span></li>
+                            <li><LineIc n="chat" /><span><b>Acompañamiento por WhatsApp</b> los 90 días</span></li>
                           </ul>
                         ) : (
                           <ul>

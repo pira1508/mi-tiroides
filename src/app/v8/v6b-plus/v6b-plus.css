@@ -1193,3 +1193,4 @@ body:has(.v6b-plus-root) { background: var(--pearl); }
 .v6b-plus-root .of3-inc li.of3-plan b { display: block; font-size: 14px; margin-bottom: 2px; }
 .v6b-plus-root .of3-inc li.of3-plan span { font-size: 12.5px; line-height: 1.4; }
 .v6b-plus-root .of3-inc li.of3-plan img { object-fit: contain; background: #f4f1ea; box-shadow: none; }
+.v6b-plus-root .of3-inc li.of3-plan img { object-fit: cover; object-position: center; background: none; box-shadow: 0 3px 10px rgba(0,0,0,.14); }
