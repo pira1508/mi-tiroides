@@ -130,7 +130,8 @@ export default function Checkout() {
 
   const ciudadMatcheaDepto = !!depto && !!ciudad &&
     (DEPARTAMENTOS[depto] || []).some((c) => c.toLowerCase().trim() === ciudad.toLowerCase().trim());
-  const formValido = esCelularCOValido(telefono) && nombre.trim().length >= 3 && direccion.trim().length >= 8 &&
+  const nombreCompleto = nombre.trim().split(/\s+/).filter((w) => w.length >= 2).length >= 2;
+  const formValido = esCelularCOValido(telefono) && nombreCompleto && direccion.trim().length >= 8 &&
     !!depto && !!ciudad && ciudadMatcheaDepto && referencia.trim().length >= 5;
 
   function volver() {
@@ -142,7 +143,7 @@ export default function Checkout() {
     e.preventDefault();
     setError(null);
     if (!esCelularCOValido(telefono)) return setError("Necesitamos su celular de Colombia (10 dígitos, empieza en 3).");
-    if (nombre.trim().length < 3) return setError("Escriba su nombre completo.");
+    if (!nombreCompleto) return setError("Escriba su nombre y apellido.");
     if (!depto || !ciudad) return setError("Seleccione su departamento y su ciudad.");
     if (!ciudadMatcheaDepto) return setError("Elija la ciudad de la lista del departamento. Si no aparece, escríbanos por WhatsApp.");
     if (direccion.trim().length < 8) return setError("Escriba su dirección completa.");
@@ -346,7 +347,7 @@ export default function Checkout() {
                   <small>Aquí le llega la guía de su pedido y su acompañamiento</small>
                 </label>
                 <label>
-                  <span className="modal-label">Nombre completo <em>*</em></span>
+                  <span className="modal-label">Nombre y apellido <em>*</em></span>
                   <div className="modal-input-icon">
                     <LineIc n="persona" />
                     <input name="nombre" required placeholder="Laura Pérez" autoComplete="name" value={nombre} onChange={(e) => setNombre(e.target.value)} />
