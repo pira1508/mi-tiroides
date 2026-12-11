@@ -134,6 +134,21 @@ export default function Checkout() {
   const formValido = esCelularCOValido(telefono) && nombreCompleto && direccion.trim().length >= 8 &&
     !!depto && !!ciudad && ciudadMatcheaDepto && referencia.trim().length >= 5;
 
+  // 11-dic: tocó «Hable con Camila». Si ya dejó WhatsApp y nombre, el pedido a medias llega YA al CRM
+  // (preliminar para que Camila la rescate aunque no envíe el mensaje) y se cuenta el clic.
+  function dudaCamila() {
+    fetch("/api/track", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ tipo: "checkout_camila", variant: VARIANT }), keepalive: true }).catch(() => {});
+    if (esCelularCOValido(telefono) && nombre.trim().length >= 2) {
+      try {
+        navigator.sendBeacon?.("/api/pedido", new Blob([JSON.stringify({
+          tipo: "abandono_form", nombre: nombre.trim(), telefono: sanitizarTelefonoCO(telefono),
+          departamento: depto || null, ciudad: ciudad || null, direccion: direccion || null,
+          cantidad, variant: VARIANT, total: PLANES[cantidad].precio, ts: new Date().toISOString(), ...leerTracking(),
+        })], { type: "application/json" }));
+      } catch {}
+    }
+  }
+
   function volver() {
     if (document.referrer && new URL(document.referrer).origin === window.location.origin) window.history.back();
     else window.location.href = "/v8";
@@ -443,7 +458,7 @@ export default function Checkout() {
 
                 <TestiTrack />
 
-                <a className="ckp-camila" href={`https://wa.me/${WA}?text=${encodeURIComponent(`Hola Camila, estoy en la página de pago de MI TIROIDES y tengo una duda (${plan.frascos} ${plan.frascos === 1 ? "frasco" : "frascos"})`)}`} target="_blank" rel="noopener noreferrer">
+                <a className="ckp-camila" onClick={dudaCamila} href={`https://wa.me/${WA}?text=${encodeURIComponent(`Hola Camila, estoy en la página de pago de MI TIROIDES y tengo una duda (${plan.frascos} ${plan.frascos === 1 ? "frasco" : "frascos"})`)}`} target="_blank" rel="noopener noreferrer">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src="/v8/av-camila.webp" alt="" />
                   <span><b>¿Tiene dudas? Hable con Camila</b><small>Asesora de MI TIROIDES · responde por WhatsApp</small></span>
