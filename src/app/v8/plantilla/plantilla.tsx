@@ -335,6 +335,15 @@ function UgcTrack({ clips: UGC_CLIPS, inicio }: { clips: { file: string; poster:
   const trackRef = useRef<HTMLDivElement | null>(null);
   const [playing, setPlaying] = useState<number | null>(null);
   const [idx, setIdx] = useState(0);
+  // 12-dic: las portadas se piden solo cuando el carrusel de videos está cerca de la pantalla (no al entrar).
+  const [cerca, setCerca] = useState(false);
+  useEffect(() => {
+    const t = trackRef.current;
+    if (!t || typeof IntersectionObserver === "undefined") { setCerca(true); return; }
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { setCerca(true); io.disconnect(); } }, { rootMargin: "800px 0px" });
+    io.observe(t);
+    return () => io.disconnect();
+  }, []);
   const stop = (k: number) => { const o = refs.current[k]; if (o) { o.pause(); o.currentTime = 0; } };
   const tap = (i: number) => {
     const v = refs.current[i];
@@ -381,7 +390,7 @@ function UgcTrack({ clips: UGC_CLIPS, inicio }: { clips: { file: string; poster:
           <figure key={v.file} className={`vs-card${playing === i ? " is-on" : ""}${idx === i ? " is-active" : ""}`}>
             <button type="button" className="vs-hit" onClick={() => { if (idx !== i) goTo(i); tap(i); }}
               aria-label={`${v.titulo}: tocar para ver con sonido`}>
-              <video ref={(el) => { refs.current[i] = el; }} src={v.file} poster={v.poster} preload="none" playsInline
+              <video ref={(el) => { refs.current[i] = el; }} src={cerca ? v.file : undefined} poster={cerca ? v.poster : undefined} preload="none" playsInline
                 onEnded={() => setPlaying(null)} />
               <span className="vs-play" aria-hidden>
                 <svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
@@ -573,6 +582,11 @@ export function Plantilla({ tema }: { tema: TemaCfg }) {
 
   // 11-dic-2026: el pedido ya no abre ventana emergente; va al checkout en página propia con la oferta elegida.
   function openModal() {
+    try {
+      const value = PLANES[cantidad].precio;
+      window.fbq?.("track", "AddToCart", { value, currency: "COP", content_ids: [`mi-tiroides-${cantidad}-frascos`], content_type: "product", num_items: PLANES[cantidad].frascos });
+      window.ttq?.track("AddToCart", { value, currency: "COP", content_id: `mi-tiroides-${cantidad}-frascos`, content_type: "product", quantity: PLANES[cantidad].frascos });
+    } catch {}
     router.push(`/v8/checkout?c=${cantidad}&l=${tema.slug}`);
   }
   function closeModal() {
@@ -778,7 +792,7 @@ export function Plantilla({ tema }: { tema: TemaCfg }) {
                       {k === "3" && <span className="of3-tag gold">Mejor precio</span>}
                       <span className="of3-radio" aria-hidden="true" />
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img className="of3-img" src={`/img/bundle-${k}.webp`} alt="" />
+                      <img className="of3-img" src={`/img/bundle-${k}.webp`} alt="" loading="lazy" decoding="async" />
                       <span className="of3-txt">
                         <b>{p.frascos} {p.frascos === 1 ? "frasco" : "frascos"}</b>
                         <small>{p.frascos === 1 ? "45 días" : p.frascos === 2 ? "90 días" : "135 días"}{p.frascos > 1 && <> · ${cu.toLocaleString("es-CO")} c/u</>}</small>
@@ -797,7 +811,7 @@ export function Plantilla({ tema }: { tema: TemaCfg }) {
                           <ul>
                             <li className="of3-plan">
                               {/* eslint-disable-next-line @next/next/no-img-element */}
-                              <img src="/v8/programa/plan-nevera.webp" alt="" />
+                              <img src="/v8/programa/plan-nevera.webp" alt="" loading="lazy" decoding="async" />
                               <span><b>{tema.programaMenu.titulo}</b>{tema.programaMenu.linea}</span>
                             </li>
                             <li><LineIc n="tel" /><span><b>Camila la llama</b> en las semanas 2, 6 y 12 para ver cómo va</span></li>
@@ -920,7 +934,7 @@ export function Plantilla({ tema }: { tema: TemaCfg }) {
                   aria-label={img.alt}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={img.src} alt={img.alt} width={120} height={120} />
+                  <img src={`/v8/thumbs/${img.src.replace(/^\//, "").replace(/\//g, "_")}`} alt={img.alt} width={120} height={120} loading="lazy" decoding="async" />
                 </button>
               ))}
             </div>
@@ -976,7 +990,7 @@ export function Plantilla({ tema }: { tema: TemaCfg }) {
               {tema.historias.slice(0, 4).map((h) => (
                 <div key={h.id} className="avatar avatar-photo">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={h.avatar} alt={h.nombre} width={80} height={80} />
+                  <img src={h.avatar} alt={h.nombre} width={80} height={80} loading="lazy" decoding="async" />
                 </div>
               ))}
             </div>
@@ -1180,7 +1194,7 @@ export function Plantilla({ tema }: { tema: TemaCfg }) {
             <div className="wa2-status"><span>4:41</span><span className="wa2-sys"><i /><i /><i /><b /></span></div>
             <div className="wa2-bar">
               <span className="wa2-back"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg></span>
-              <span className="wa2-av pg-av-foto" aria-hidden="true">{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/v8/av-camila.webp" alt="" /></span>
+              <span className="wa2-av pg-av-foto" aria-hidden="true">{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/v8/av-camila.webp" alt="" loading="lazy" decoding="async" /></span>
               <div className="wa2-who"><b>Camila · MI TIROIDES</b><small>en línea</small></div>
               <span className="wa2-ics">
                 <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="2.5" y="6.5" width="13" height="11" rx="2.5" fill="none" stroke="currentColor" strokeWidth="1.7" /><path d="M15.5 10.5 21 7.5v9l-5.5-3" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" /></svg>
@@ -1193,7 +1207,7 @@ export function Plantilla({ tema }: { tema: TemaCfg }) {
               <div className="wa2-in"><p>Hola Marta, soy Camila de MI TIROIDES. Con las respuestas de su encuesta le armé su plan de alimentación:</p><span className="wa2-meta">9:02 a. m.</span></div>
               <div className="wa2-in pg-doc2">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/v8/programa/mockup-pdf.webp" alt="" />
+                <img src="/v8/programa/mockup-pdf.webp" alt="" loading="lazy" decoding="async" />
                 <div className="pg-doc2-row">
                   <span className="pg-pdf">PDF</span>
                   <span className="pg-doc-t"><b>Plan-90-dias-Marta.pdf</b><small>12 páginas • 2 MB • pdf</small></span>

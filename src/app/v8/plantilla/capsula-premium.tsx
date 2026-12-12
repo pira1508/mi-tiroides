@@ -59,7 +59,7 @@ export function CapsulaPremium({ items, onPick, noEs = "magia ni un diurético" 
           ))}
         </svg>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="fp-capsula" src="/v8/capsula/capsula-limpia2.png" alt="Cápsula de MI TIROIDES" draggable={false} />
+        <img className="fp-capsula" src="/v8/capsula/capsula-limpia2.webp" alt="Cápsula de MI TIROIDES" draggable={false} loading="lazy" decoding="async" />
         {items.slice(0, 6).map((it, i) => {
           const p = NODOS[i];
           return (
