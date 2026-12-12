@@ -13,13 +13,19 @@ import {
   LineIc, PLANES, DESC_LINEA, rangoLlegada, type Cantidad, type FormDraft,
 } from "../comun";
 import { HISTORIAS } from "../v6b-plus/secciones";
+import { TEMAS } from "../plantilla/tema";
 
 // 11-dic-2026: el checkout sirve a v8, v9, v10 y v11; la página de origen llega en ?l= (atribución + volver).
 const LANDINGS_CHECKOUT = ["v8", "v9", "v10", "v11"];
 let VARIANT = "v8";
 
 // 11-dic · testimonios en carrusel horizontal (como las historias de la página), avanza solo cada 4 s
-function TestiTrack() {
+// 12-dic (simulacro): el checkout de v9/v10/v11 mostraba testimonios de hinchazón de la v8. Ahora usa las historias de la página de origen.
+function testimoniosDe(l: string) {
+  const t = Object.values(TEMAS).find((x) => x.slug === l);
+  return t ? t.historias : HISTORIAS;
+}
+function TestiTrack({ landing }: { landing: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const pausa = useRef(false);
   useEffect(() => {
@@ -38,7 +44,7 @@ function TestiTrack() {
       <div className="ckt-track" ref={ref}
         onTouchStart={() => { pausa.current = true; }} onTouchEnd={() => { setTimeout(() => { pausa.current = false; }, 6000); }}
         onMouseEnter={() => { pausa.current = true; }} onMouseLeave={() => { pausa.current = false; }}>
-        {HISTORIAS.map((h) => (
+        {testimoniosDe(landing).map((h) => (
           <figure key={h.id} className="ckt-card">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={h.avatar} alt="" loading="lazy" />
@@ -58,6 +64,7 @@ const WA = "573237451763";
 
 export default function Checkout() {
   useCapturarTrackingOnMount();
+  const [landingOrigen, setLandingOrigen] = useState("v8");
   const [cantidad, setCantidad] = useState<Cantidad>("2");
   const [cambiar, setCambiar] = useState(false);
   const [verResumen, setVerResumen] = useState(false);
@@ -84,7 +91,7 @@ export default function Checkout() {
   useEffect(() => {
     const sp = new URLSearchParams(window.location.search);
     const l = sp.get("l");
-    if (l && LANDINGS_CHECKOUT.includes(l)) VARIANT = l;
+    if (l && LANDINGS_CHECKOUT.includes(l)) { VARIANT = l; setLandingOrigen(l); }
     const c = sp.get("c");
     const cant: Cantidad = c === "1" || c === "2" || c === "3" ? c : "2";
     setCantidad(cant);
@@ -391,8 +398,11 @@ export default function Checkout() {
                       <input type="text" required placeholder={depto ? "Escriba su ciudad…" : "Primero el departamento"} disabled={!depto}
                         autoComplete="address-level2" value={ciudadInput}
                         onChange={(e) => { setCiudadInput(e.target.value); setCiudad(e.target.value); setCiudadFocus(true); }}
-                        onFocus={() => setCiudadFocus(true)} onBlur={() => setTimeout(() => setCiudadFocus(false), 150)} />
+                        onFocus={() => setCiudadFocus(true)} onClick={() => setCiudadFocus(true)} onBlur={() => setTimeout(() => setCiudadFocus(false), 150)} />
                     </div>
+                    {depto && (DEPARTAMENTOS[depto] || []).length === 0 && (
+                      <small className="ck-sin-cobertura">Por ahora no tenemos envíos a {depto}. <a href={`https://wa.me/${WA}?text=${encodeURIComponent(`Hola, quiero MI TIROIDES y vivo en ${depto}.`)}`} target="_blank" rel="noopener noreferrer">Escríbanos por WhatsApp</a> y le contamos cómo hacerlo llegar.</small>
+                    )}
                     {depto && ciudadFocus && (() => {
                       const q = ciudadInput.trim().toLowerCase();
                       const ops = (DEPARTAMENTOS[depto] || []).filter((c) => !q || c.toLowerCase().includes(q));
@@ -461,7 +471,7 @@ export default function Checkout() {
                 </button>
                 <p className="ck-garantia"><LineIc n="escudo" /> <span><b>Pruébelo 90 días.</b> Si no nota el cambio, le devolvemos el valor del último frasco sin abrir. Envío gratis, llega en 4 a 7 días.</span></p>
 
-                <TestiTrack />
+                <TestiTrack landing={landingOrigen} />
 
                 <a className="ckp-camila" onClick={dudaCamila} href={`https://wa.me/${WA}?text=${encodeURIComponent(`Hola Camila, estoy en la página de pago de MI TIROIDES y tengo una duda (${plan.frascos} ${plan.frascos === 1 ? "frasco" : "frascos"})`)}`} target="_blank" rel="noopener noreferrer">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
