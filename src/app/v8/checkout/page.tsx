@@ -400,8 +400,12 @@ export default function Checkout() {
                         onChange={(e) => { setCiudadInput(e.target.value); setCiudad(e.target.value); setCiudadFocus(true); }}
                         onFocus={() => setCiudadFocus(true)} onClick={() => setCiudadFocus(true)} onBlur={() => setTimeout(() => setCiudadFocus(false), 150)} />
                     </div>
+                    {/* 12-dic-2026 (Andrés): San Andrés, Amazonas (Leticia) y Tumaco no se despachan: flete de $43-50k. */}
                     {depto && (DEPARTAMENTOS[depto] || []).length === 0 && (
-                      <small className="ck-sin-cobertura">Por ahora no tenemos envíos a {depto}. <a href={`https://wa.me/${WA}?text=${encodeURIComponent(`Hola, quiero MI TIROIDES y vivo en ${depto}.`)}`} target="_blank" rel="noopener noreferrer">Escríbanos por WhatsApp</a> y le contamos cómo hacerlo llegar.</small>
+                      <small className="ck-sin-cobertura">Por ahora no estamos haciendo envíos a {depto} porque el transporte sale muy costoso. Mil disculpas.</small>
+                    )}
+                    {depto === "Nariño" && /tumaco/i.test(ciudadInput) && (
+                      <small className="ck-sin-cobertura">Por ahora no estamos haciendo envíos a Tumaco porque el transporte sale muy costoso. Mil disculpas.</small>
                     )}
                     {depto && ciudadFocus && (() => {
                       const q = ciudadInput.trim().toLowerCase();

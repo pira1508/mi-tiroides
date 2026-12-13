@@ -11,7 +11,8 @@
 // El depto Chocó completo queda bloqueado (cobertura Envía floja, devolución
 // histórica masiva). Ver memory: analisis_devoluciones_mi_tiroides.md
 export const DEPARTAMENTOS: Record<string, string[]> = {
-  Amazonas: ["Leticia"],
+  // Amazonas (Leticia): no despachamos desde 12-dic-2026 — flete de $43-50k (Andrés).
+  Amazonas: [],
   Antioquia: [
     "Medellín", "Bello", "Itagüí", "Envigado", "Apartadó",
     "Sabaneta", "La Estrella", "Copacabana", "Caldas", "Girardota", "Turbo",
