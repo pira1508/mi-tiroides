@@ -3,6 +3,7 @@
 import { useEffect, useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import "./pira-admin.css";
+import { useColumnasMovibles } from "@/lib/columnas-movibles";
 import { CRM } from "./tabs/crm";
 import { Pipeline } from "./tabs/pipeline";
 import { Shipping } from "./tabs/shipping";
@@ -740,6 +741,8 @@ function Dashboard({
   pedidos: Pedido[];
   onVerPedido: (p: Pedido) => void;
 }) {
+  // Columnas movibles (17-dic): arrastrar el encabezado; el orden queda en este navegador.
+  const cols = useColumnasMovibles("mt-dash-ultimos-pedidos");
   const pct = (n: number, d: number) => (d ? ((n / d) * 100).toFixed(1) + "%" : "0%");
   const visitas = stats?.visitasHoy ?? 0;
   const aperturas = stats?.aperturasHoy ?? 0;
@@ -973,7 +976,7 @@ function Dashboard({
           <span className="muted" style={{ fontSize: 11 }}>{pedidos.length} en rango</span>
         </div>
         <div className="card-body tight" style={{ overflowX: "auto" }}>
-          <table className="table">
+          <><BotonOrdenColumnas cols={cols} /><table ref={cols.ref} className="table">
             <thead>
               <tr>
                 <th>Pedido</th>
@@ -1016,7 +1019,7 @@ function Dashboard({
                 <tr><td colSpan={8} style={{ textAlign: "center", padding: 40, color: "var(--text-muted)" }}>📦 Sin pedidos en el rango</td></tr>
               )}
             </tbody>
-          </table>
+          </table></>
         </div>
       </div>
     </>
@@ -1049,6 +1052,8 @@ function LiveOrders({
   setPaused: (b: boolean) => void;
   onVerPedido: (p: Pedido) => void;
 }) {
+  // Columnas movibles (17-dic): arrastrar el encabezado; el orden queda en este navegador.
+  const cols = useColumnasMovibles("mt-pedidos-en-vivo");
   return (
     <>
       <div className="card" style={{ marginBottom: 14 }}>
@@ -1107,7 +1112,7 @@ function LiveOrders({
               Sin pedidos {filtroEstado !== "todos" ? `en estado "${filtroEstado}"` : "todavía"}
             </div>
           ) : (
-            <table className="table">
+            <><BotonOrdenColumnas cols={cols} /><table ref={cols.ref} className="table">
               <thead>
                 <tr>
                   <th>Pedido</th>
@@ -1148,7 +1153,7 @@ function LiveOrders({
                   );
                 })}
               </tbody>
-            </table>
+            </table></>
           )}
         </div>
       </div>
@@ -1345,6 +1350,8 @@ type TikTokAdsResp = {
 };
 
 function TikTokAdsTab() {
+  // Columnas movibles (17-dic): arrastrar el encabezado; el orden queda en este navegador.
+  const cols = useColumnasMovibles("mt-tiktok-campanas");
   const [data, setData] = useState<TikTokAdsResp | null>(null);
   const [loading, setLoading] = useState(true);
   const [err, setErr] = useState("");
@@ -1471,7 +1478,7 @@ TIKTOK_BUSINESS_TOKEN=tu_access_token{"\n"}TIKTOK_ADVERTISER_ID=tu_advertiser_id
               {data.note || "Sin datos en el rango seleccionado"}
             </div>
           ) : (
-            <table className="table">
+            <><BotonOrdenColumnas cols={cols} /><table ref={cols.ref} className="table">
               <thead>
                 <tr>
                   <th>Campaña</th>
@@ -1505,7 +1512,7 @@ TIKTOK_BUSINESS_TOKEN=tu_access_token{"\n"}TIKTOK_ADVERTISER_ID=tu_advertiser_id
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </table></>
           )}
         </div>
       </div>
@@ -1514,6 +1521,8 @@ TIKTOK_BUSINESS_TOKEN=tu_access_token{"\n"}TIKTOK_ADVERTISER_ID=tu_advertiser_id
 }
 
 function MetaAdsTab() {
+  // Columnas movibles (17-dic): arrastrar el encabezado; el orden queda en este navegador.
+  const cols = useColumnasMovibles("mt-meta-campanas");
   const [data, setData] = useState<AdsResp | null>(null);
   const [loading, setLoading] = useState(true);
   const [err, setErr] = useState("");
@@ -1653,7 +1662,7 @@ function MetaAdsTab() {
           <span className="muted" style={{ fontSize: 11 }}>{campaigns.length} campañas</span>
         </div>
         <div className="card-body tight" style={{ overflowX: "auto" }}>
-          <table className="table">
+          <><BotonOrdenColumnas cols={cols} /><table ref={cols.ref} className="table">
             <thead>
               <tr>
                 <th>Campaña</th>
@@ -1695,7 +1704,7 @@ function MetaAdsTab() {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></>
         </div>
       </div>
     </>
@@ -1849,6 +1858,19 @@ function LiveUsersBar() {
           <div className="num" style={{ fontSize: 16, fontWeight: 600 }}>{data?.users5min ?? 0}</div>
         </div>
       </div>
+    </div>
+  );
+}
+
+// Aparece solo si la tabla tiene un orden propio: vuelve al orden de fábrica.
+function BotonOrdenColumnas({ cols }: { cols: { personalizado: boolean; restablecer: () => void } }) {
+  if (!cols.personalizado) return null;
+  return (
+    <div style={{ display: "flex", justifyContent: "flex-end", padding: "6px 10px 0" }}>
+      <button type="button" className="btn btn-sm" onClick={cols.restablecer}
+        title="Las columnas se mueven arrastrando su encabezado. Esto las devuelve al orden original.">
+        ↺ Orden original de columnas
+      </button>
     </div>
   );
 }
